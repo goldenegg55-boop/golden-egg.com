@@ -8,7 +8,7 @@
 <section class="panel"><div class="row"><h3>Recent Activity</h3><button class="btn alt" onclick="historyLoad()">Refresh</button></div><div id="history" class="activity">Loading…</div></section></section><footer class="muted">Golden Egg · Demo virtual farming game</footer></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
 /* Replace these two placeholders with your Supabase Project URL and Publishable Key. Never put a Secret/service_role key here. */
-const SUPABASE_URL="https://uairmosvfkhciauhqhdh.supabase.co/rest/v1/", SUPABASE_KEY="sb_publishable_-TS2V7gwKb0AtIIUNqEZcQ_50szso15";
+const SUPABASE_URL="https://uairmosvfkhciauhqhdh.supabase.co", SUPABASE_KEY="sb_publishable_-TS2V7gwKb0AtIIUNqEZcQ_50szso15";
 let sb,signup=true,user=null;const el=id=>document.getElementById(id),msg=(id,s)=>el(id).textContent=s;
 function toggleMode(){signup=!signup;el('heading').textContent=signup?'Create your account':'Login';el('username').classList.toggle('hidden',!signup);el('authbtn').textContent=signup?'Create account':'Login';el('toggle').textContent=signup?'Already registered? Login':'New user? Sign up';msg('authmsg','')}
 async function authAction(){if(!sb){msg('authmsg','Add Supabase Project URL and Publishable Key in this file first.');return}let email=el('email').value.trim(),password=el('password').value,username=el('username').value.trim();if(!email||password.length<8){msg('authmsg','Enter email and password of at least 8 characters.');return}try{if(signup){if(!username)throw Error('Enter a username');let {data,error}=await sb.auth.signUp({email,password,options:{
