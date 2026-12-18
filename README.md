@@ -1,2 +1,2 @@
-# hello-maharijaz.com
-Admin Mahar ijaz
+# golden-egg.co.
+Admin golden-egg
