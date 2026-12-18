@@ -1,27 +1,273 @@
-au<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Golden Egg</title><style>
-:root{--bg:#0b1711;--p:#14271c;--g:#f2c75c;--m:#a9b9aa}*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top right,#25452c,#0b1711 55%);font-family:Arial;color:#f7f8f2}.wrap{max-width:950px;margin:auto;padding:18px}header,.row{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{color:#ffe7a0;letter-spacing:2px}.panel,.stat{background:linear-gradient(145deg,#1a3424,#102117);border:1px solid #2b4935;border-radius:18px;padding:18px;margin:15px 0}.auth{max-width:430px;margin:35px auto}.muted,small{color:var(--m)}input{width:100%;padding:13px;margin:7px 0;background:#0b1711;border:1px solid #2b4935;border-radius:10px;color:white}.btn{padding:12px;border:0;border-radius:10px;background:linear-gradient(135deg,#f6d77e,#dca52e);font-weight:bold;cursor:pointer}.alt{background:#294b32;color:white;border:1px solid #426c4a}.full{width:100%;margin-top:9px}.hidden{display:none!important}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.stat{margin:0}.stat b{display:block;color:#ffe7a0;font-size:23px;margin-top:8px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.hen{text-align:center;background:#203b29;border-radius:14px;padding:14px}.emoji{font-size:36px}.status{color:#f6dfa0;font-size:13px;margin-top:10px;white-space:pre-wrap}.activity{font-size:13px;color:#a9b9aa;white-space:pre-wrap}.notice{font-size:12px;color:#f6dfa0;background:#2b2819;padding:12px;border-radius:10px;margin-top:12px}@media(max-width:650px){.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}.wrap{padding:12px}}
-</style></head><body><div class="wrap"><header><h2 class="brand">🥚 GOLDEN EGG</h2><small>VIRTUAL FARM GAME</small></header>
-<section id="auth" class="panel auth"><h2 id="heading">Create your account</h2><p class="muted">Sign up or log in to access your saved farm.</p><input id="username" placeholder="Username" maxlength="30"><input id="email" type="email" placeholder="Email address"><input id="password" type="password" placeholder="Password (8+ characters)"><button class="btn full" id="authbtn" onclick="authAction()">Create account</button><button class="btn alt full" onclick="toggleMode()" id="toggle">Already registered? Login</button><button class="btn alt full" onclick="forgot()">Forgot password?</button><div id="authmsg" class="status"></div><div class="notice">Virtual coins only. No cash deposits or withdrawals. Never share your password.</div></section>
-<section id="game" class="hidden"><section class="panel"><div class="row"><h2>My Farm 🌱</h2><button class="btn alt" onclick="logout()">Logout</button></div><p class="muted">Welcome, <b id="welcome"></b>. Your progress is saved.</p></section>
-<div class="stats"><div class="stat">🪙<small>Coins</small><b id="coins">—</b></div><div class="stat">🐔<small>Hens</small><b id="hens">—</b></div><div class="stat">🥚<small>Eggs</small><b id="eggs">—</b></div><div class="stat">⭐<small>Points</small><b id="points">—</b></div></div>
-<section class="panel"><h3>Hen Market & Farm</h3><div class="grid"><div class="hen"><div class="emoji">🐔</div><b>Classic Hen</b><p class="muted">250 coins</p><button class="btn full" onclick="runAction('buy_classic_hen')">Buy Hen</button></div><div class="hen"><div class="emoji">🥚</div><b>Collect Eggs</b><p class="muted">2 eggs per hen</p><button class="btn full" onclick="runAction('collect_farm_eggs')">Collect</button></div><div class="hen"><div class="emoji">🧺</div><b>Exchange Eggs</b><p class="muted">10 coins per egg</p><button class="btn full" onclick="runAction('exchange_farm_eggs')">Exchange</button></div></div><div id="gamemsg" class="status"></div></section>
-<section class="panel"><div class="row"><h3>Recent Activity</h3><button class="btn alt" onclick="historyLoad()">Refresh</button></div><div id="history" class="activity">Loading…</div></section></section><footer class="muted">Golden Egg · Demo virtual farming game</footer></div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
-/* Replace these two placeholders with your Supabase Project URL and Publishable Key. Never put a Secret/service_role key here. */
-const SUPABASE_URL="https://uairmosvfkhciauhqhdh.supabase.co", SUPABASE_KEY="sb_publishable_-TS2V7gwKb0AtIIUNqEZcQ_50szso15";
-let sb,signup=true,user=null;const el=id=>document.getElementById(id),msg=(id,s)=>el(id).textContent=s;
-function toggleMode(){signup=!signup;el('heading').textContent=signup?'Create your account':'Login';el('username').classList.toggle('hidden',!signup);el('authbtn').textContent=signup?'Create account':'Login';el('toggle').textContent=signup?'Already registered? Login':'New user? Sign up';msg('authmsg','')}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Golden Egg</title>
+<style>
+:root{--bg:#0b1711;--p:#14271c;--g:#f2c75c;--m:#a9b9aa}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at top right,#25452c,#0b1711 55%);font-family:Arial;color:#f7f8f2}
+.wrap{max-width:950px;margin:auto;padding:18px}
+header,.row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{color:#ffe7a0;letter-spacing:2px}
+.panel,.stat{background:linear-gradient(145deg,#1a3424,#102117);border:1px solid #2b4935;border-radius:18px;padding:18px;margin:15px 0}
+.auth{max-width:430px;margin:35px auto}
+.muted,small{color:var(--m)}
+input{width:100%;padding:13px;margin:7px 0;background:#0b1711;border:1px solid #2b4935;border-radius:10px;color:white}
+.btn{padding:12px;border:0;border-radius:10px;background:linear-gradient(135deg,#f6d77e,#dca52e);font-weight:bold;cursor:pointer}
+.alt{background:#294b32;color:white;border:1px solid #426c4a}
+.full{width:100%;margin-top:9px}
+.hidden{display:none!important}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.stat{margin:0}
+.stat b{display:block;color:#ffe7a0;font-size:23px;margin-top:8px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.hen{text-align:center;background:#203b29;border-radius:14px;padding:14px}
+.emoji{font-size:36px}
+.status{color:#f6dfa0;font-size:13px;margin-top:10px;white-space:pre-wrap}
+.activity{font-size:13px;color:#a9b9aa;white-space:pre-wrap}
+.notice{font-size:12px;color:#f6dfa0;background:#2b2819;padding:12px;border-radius:10px;margin-top:12px}
+@media(max-width:650px){
+.stats{grid-template-columns:repeat(2,1fr)}
+.grid{grid-template-columns:1fr}
+.wrap{padding:12px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h2 class="brand">🥚 GOLDEN EGG</h2>
+<small>VIRTUAL FARM GAME</small>
+</header>
+
+<section id="auth" class="panel auth">
+<h2 id="heading">Create your account</h2>
+<p class="muted">Sign up or log in to access your saved farm.</p>
+<input id="username" placeholder="Username" maxlength="30">
+<input id="email" type="email" placeholder="Email address">
+<input id="password" type="password" placeholder="Password (8+ characters)">
+<button class="btn full" id="authbtn" onclick="authAction()">Create account</button>
+<button class="btn alt full" onclick="toggleMode()" id="toggle">Already registered? Login</button>
+<button class="btn alt full" onclick="forgot()">Forgot password?</button>
+<div id="authmsg" class="status"></div>
+<div class="notice">Virtual coins only. No cash deposits or withdrawals. Never share your password.</div>
+</section>
+
+<section id="game" class="hidden">
+<section class="panel">
+<div class="row">
+<h2>My Farm 🌱</h2>
+<button class="btn alt" onclick="logout()">Logout</button>
+</div>
+<p class="muted">Welcome, <b id="welcome"></b>. Your progress is saved.</p>
+</section>
+
+<div class="stats">
+<div class="stat">🪙<small>Coins</small><b id="coins">—</b></div>
+<div class="stat">🐔<small>Hens</small><b id="hens">—</b></div>
+<div class="stat">🥚<small>Eggs</small><b id="eggs">—</b></div>
+<div class="stat">⭐<small>Points</small><b id="points">—</b></div>
+</div>
+
+<section class="panel">
+<h3>Hen Market & Farm</h3>
+<div class="grid">
+<div class="hen">
+<div class="emoji">🐔</div>
+<b>Classic Hen</b>
+<p class="muted">250 coins</p>
+<button class="btn full" onclick="runAction('buy_classic_hen')">Buy Hen</button>
+</div>
+<div class="hen">
+<div class="emoji">🥚</div>
+<b>Collect Eggs</b>
+<p class="muted">2 eggs per hen</p>
+<button class="btn full" onclick="runAction('collect_farm_eggs')">Collect</button>
+</div>
+<div class="hen">
+<div class="emoji">🧺</div>
+<b>Exchange Eggs</b>
+<p class="muted">10 coins per egg</p>
+<button class="btn full" onclick="runAction('exchange_farm_eggs')">Exchange</button>
+</div>
+</div>
+<div id="gamemsg" class="status"></div>
+</section>
+
+<section class="panel">
+<div class="row">
+<h3>Recent Activity</h3>
+<button class="btn alt" onclick="historyLoad()">Refresh</button>
+</div>
+<div id="history" class="activity">Loading…</div>
+</section>
+</section>
+
+<footer class="muted">Golden Egg · Demo virtual farming game</footer>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL="https://uairmosvfkhciauhqhdh.supabase.co";
+const SUPABASE_KEY="sb_publishable_-TS2V7gwKb0AtIIUNqEZcQ_50szso15";
+
+let sb,signup=true,user=null;
+const el=id=>document.getElementById(id);
+const msg=(id,s)=>el(id).textContent=s;
+
+function toggleMode(){
+signup=!signup;
+el('heading').textContent=signup?'Create your account':'Login';
+el('username').classList.toggle('hidden',!signup);
+el('authbtn').textContent=signup?'Create account':'Login';
+el('toggle').textContent=signup?'Already registered? Login':'New user? Sign up';
+msg('authmsg','');
+}
+
 async function authAction(){
-alert("SUCCESS! Create Account button is working.");
-if(!sb){msg('authmsg','Add Supabase Project URL and Publishable Key in this file first.');return}let email=el('email').value.trim(),password=el('password').value,username=el('username').value.trim();if(!email||password.length<8){msg('authmsg','Enter email and password of at least 8 characters.');return}try{if(signup){if(!username)throw Error('Enter a username');let {data,error}=await sb.auth.signUp({email,password,options:{
-  data:{username},
-  emailRedirectTo:'https://shahbazali57111-hub.github.io/golden-egg.com/'
-}}});if(error)throw error;msg('authmsg',data.session?'Account created!':'Check your email to confirm signup, then log in.')}else{let {error}=await sb.auth.signInWithPassword({email,password});if(error)throw error}}catch(e){msg('authmsg',e.message)}}
-async function forgot(){if(!sb)return msg('authmsg','Configure Supabase first.');let email=el('email').value.trim();if(!email)return msg('authmsg','Enter your email first.');let {error}=await sb.auth.resetPasswordForEmail(email);msg('authmsg',error?error.message:'Password reset email requested.')}
-async function logout(){await sb.auth.signOut()}
-async function sessionView(s){user=s?.user||null;el('auth').classList.toggle('hidden',!!user);el('game').classList.toggle('hidden',!user);if(user){el('welcome').textContent=user.user_metadata?.username||user.email;await loadGame();await historyLoad()}}
-async function loadGame(){let {data,error}=await sb.from('game_state').select('*').eq('user_id',user.id).single();if(error)return msg('gamemsg','Farm load error: '+error.message);['coins','hens','eggs','points'].forEach(k=>el(k).textContent=Number(data[k]).toLocaleString())}
-async function runAction(fn){msg('gamemsg','Saving…');let {error}=await sb.rpc(fn);if(error){msg('gamemsg',error.message);return}msg('gamemsg','Saved successfully!');await loadGame();await historyLoad()}
-async function historyLoad(){if(!user)return;let {data,error}=await sb.from('transactions').select('description,amount,created_at').eq('user_id',user.id).order('created_at',{ascending:false}).limit(10);el('history').textContent=error?error.message:(data?.length?data.map(x=>new Date(x.created_at).toLocaleString()+' — '+x.description+': '+(x.amount>0?'+':'')+x.amount+' coins').join('\n'):'No activity yet.')}
-(async()=>{if(!SUPABASE_URL.startsWith('https://')||SUPABASE_URL.includes('PASTE_')||SUPABASE_KEY.includes('PASTE_')){msg('authmsg','Setup required: add Supabase Project URL and Publishable Key in this file, then upload it again.');return}sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);let {data:{session}}=await sb.auth.getSession();await sessionView(session);sb.auth.onAuthStateChange((e,s)=>setTimeout(()=>sessionView(s),0))})();
-</script></body></html>
+alert("SUCCESS! Create Account button is working!");
+
+if(!sb){
+msg('authmsg','Supabase is not connected. Please check internet connection.');
+return;
+}
+
+let email=el('email').value.trim();
+let password=el('password').value;
+let username=el('username').value.trim();
+
+if(!email||password.length<8){
+msg('authmsg','Enter email and password of at least 8 characters.');
+return;
+}
+
+try{
+if(signup){
+if(!username)throw Error('Enter a username');
+
+let {data,error}=await sb.auth.signUp({
+email,
+password,
+options:{
+data:{username},
+emailRedirectTo:'https://shahbazali57111-hub.github.io/golden-egg.com/'
+}
+});
+
+if(error)throw error;
+
+msg('authmsg',data.session?'Account created!':'Check your email to confirm signup, then log in.');
+
+}else{
+let {error}=await sb.auth.signInWithPassword({email,password});
+if(error)throw error;
+}
+}catch(e){
+msg('authmsg','Account error: '+e.message);
+}
+}
+
+async function forgot(){
+if(!sb)return msg('authmsg','Configure Supabase first.');
+let email=el('email').value.trim();
+if(!email)return msg('authmsg','Enter your email first.');
+let {error}=await sb.auth.resetPasswordForEmail(email);
+msg('authmsg',error?error.message:'Password reset email requested.');
+}
+
+async function logout(){
+if(sb)await sb.auth.signOut();
+}
+
+async function sessionView(s){
+user=s?.user||null;
+el('auth').classList.toggle('hidden',!!user);
+el('game').classList.toggle('hidden',!user);
+
+if(user){
+el('welcome').textContent=user.user_metadata?.username||user.email;
+await loadGame();
+await historyLoad();
+}
+}
+
+async function loadGame(){
+let {data,error}=await sb.from('game_state').select('*').eq('user_id',user.id).single();
+
+if(error){
+msg('gamemsg','Farm load error: '+error.message);
+return;
+}
+
+['coins','hens','eggs','points'].forEach(k=>{
+el(k).textContent=Number(data[k]).toLocaleString();
+});
+}
+
+async function runAction(fn){
+msg('gamemsg','Saving…');
+let {error}=await sb.rpc(fn);
+
+if(error){
+msg('gamemsg',error.message);
+return;
+}
+
+msg('gamemsg','Saved successfully!');
+await loadGame();
+await historyLoad();
+}
+
+async function historyLoad(){
+if(!user)return;
+
+let {data,error}=await sb.from('transactions')
+.select('description,amount,created_at')
+.eq('user_id',user.id)
+.order('created_at',{ascending:false})
+.limit(10);
+
+el('history').textContent=error?error.message:
+(data?.length?data.map(x=>
+new Date(x.created_at).toLocaleString()+' — '+x.description+': '+(x.amount>0?'+':'')+x.amount+' coins'
+).join('\n'):'No activity yet.');
+}
+
+/* Make functions available to the HTML buttons */
+window.authAction=authAction;
+window.toggleMode=toggleMode;
+window.forgot=forgot;
+window.logout=logout;
+window.runAction=runAction;
+window.historyLoad=historyLoad;
+
+/* Connect Supabase */
+(async()=>{
+try{
+if(!window.supabase){
+msg('authmsg','Supabase library did not load. Check your internet connection.');
+return;
+}
+
+sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+
+let {data,error}=await sb.auth.getSession();
+if(error)throw error;
+
+await sessionView(data.session);
+
+sb.auth.onAuthStateChange((event,session)=>{
+setTimeout(()=>sessionView(session),0);
+});
+
+msg('authmsg','Ready! You can create your account.');
+
+}catch(e){
+msg('authmsg','Connection error: '+e.message);
+}
+})();
+</script>
+</body>
+</html>
