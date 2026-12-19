@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="en">
 <head>
@@ -243,7 +244,7 @@ window.runAction=runAction;
 window.historyLoad=historyLoad;
 
 /* Connect Supabase */
-
+(async()=>{
 try{
 if(!window.supabase){
 msg('authmsg','Supabase library did not load. Check your internet connection.');
