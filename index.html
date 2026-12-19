@@ -29,6 +29,11 @@ input{width:100%;padding:13px;margin:7px 0;background:#0b1711;border:1px solid #
 .status{color:#f6dfa0;font-size:13px;margin-top:10px;white-space:pre-wrap}
 .activity{font-size:13px;color:#a9b9aa;white-space:pre-wrap}
 .notice{font-size:12px;color:#f6dfa0;background:#2b2819;padding:12px;border-radius:10px;margin-top:12px}
+.admin-table{width:100%;border-collapse:collapse;font-size:13px;min-width:600px}
+.admin-table th,.admin-table td{padding:11px 8px;text-align:left;border-bottom:1px solid #35533c}
+.admin-table th{color:#ffe7a0}
+.table-wrap{overflow-x:auto}
+.admin-count{font-size:22px;color:#ffe7a0;font-weight:bold}
 @media(max-width:650px){
 .stats{grid-template-columns:repeat(2,1fr)}
 .grid{grid-template-columns:1fr}
@@ -38,6 +43,7 @@ input{width:100%;padding:13px;margin:7px 0;background:#0b1711;border:1px solid #
 </head>
 <body>
 <div class="wrap">
+
 <header>
 <h2 class="brand">🥚 GOLDEN EGG</h2>
 <small>VIRTUAL FARM GAME</small>
@@ -57,12 +63,61 @@ input{width:100%;padding:13px;margin:7px 0;background:#0b1711;border:1px solid #
 </section>
 
 <section id="game" class="hidden">
+
 <section class="panel">
 <div class="row">
 <h2>My Farm 🌱</h2>
 <button class="btn alt" onclick="logout()">Logout</button>
 </div>
 <p class="muted">Welcome, <b id="welcome"></b>. Your progress is saved.</p>
+</section>
+
+<!-- ADMIN DASHBOARD BUTTON -->
+<section id="adminButtonBox" class="panel hidden">
+<div class="row">
+<div>
+<h3>👑 Admin Dashboard</h3>
+<p class="muted">Manage and view registered players.</p>
+</div>
+<button class="btn" onclick="adminLoad()">Open Admin</button>
+</div>
+</section>
+
+<!-- ADMIN DASHBOARD -->
+<section id="adminPanel" class="panel hidden">
+<div class="row">
+<h2>👑 Admin Dashboard</h2>
+<button class="btn alt" onclick="closeAdmin()">Close</button>
+</div>
+
+<p class="muted">Registered Players</p>
+<div class="stat">
+<small>Total Users</small>
+<b class="admin-count" id="totalUsers">0</b>
+</div>
+
+<div class="row">
+<h3>Users List</h3>
+<button class="btn alt" onclick="adminLoad()">Refresh</button>
+</div>
+
+<div class="table-wrap">
+<table class="admin-table">
+<thead>
+<tr>
+<th>Username</th>
+<th>Coins</th>
+<th>Hens</th>
+<th>Eggs</th>
+<th>Points</th>
+</tr>
+</thead>
+<tbody id="adminUsers">
+<tr><td colspan="5">Loading...</td></tr>
+</tbody>
+</table>
+</div>
+<div id="adminMsg" class="status"></div>
 </section>
 
 <div class="stats">
@@ -104,6 +159,7 @@ input{width:100%;padding:13px;margin:7px 0;background:#0b1711;border:1px solid #
 </div>
 <div id="history" class="activity">Loading…</div>
 </section>
+
 </section>
 
 <footer class="muted">Golden Egg · Demo virtual farming game</footer>
@@ -113,6 +169,8 @@ input{width:100%;padding:13px;margin:7px 0;background:#0b1711;border:1px solid #
 <script>
 const SUPABASE_URL="https://uairmosvfkhciauhqhdh.supabase.co";
 const SUPABASE_KEY="sb_publishable_-TS2V7gwKb0AtIIUNqEZcQ_50szso15";
+
+const ADMIN_UID="887fd9a4-1dc6-4ad1-817f-52ed4bdd1e34";
 
 let sb,signup=true,user=null;
 const el=id=>document.getElementById(id);
@@ -128,7 +186,6 @@ msg('authmsg','');
 }
 
 async function authAction(){
-
 if(!sb){
 msg('authmsg','Supabase is not connected. Please check internet connection.');
 return;
@@ -157,9 +214,7 @@ emailRedirectTo:'https://shahbazali57111-hub.github.io/golden-egg.com/'
 });
 
 if(error)throw error;
-
 msg('authmsg',data.session?'Account created!':'Check your email to confirm signup, then log in.');
-
 }else{
 let {error}=await sb.auth.signInWithPassword({email,password});
 if(error)throw error;
@@ -185,16 +240,22 @@ async function sessionView(s){
 user=s?.user||null;
 el('auth').classList.toggle('hidden',!!user);
 el('game').classList.toggle('hidden',!user);
+el('adminPanel').classList.add('hidden');
+el('adminButtonBox').classList.add('hidden');
 
 if(user){
-el('welcome').textContent=user.user_metadata?.username||user.email;
+el('welcome').textContent=user.user_metadata?.username||'Player';
+
+if(user.id===ADMIN_UID){
+el('adminButtonBox').classList.remove('hidden');
+}
+
 await loadGame();
 await historyLoad();
 }
 }
 
 async function loadGame(){
-// Read the current user's farm first. Never update an existing record here.
 let {data,error}=await sb.from('game_state')
 .select('user_id,coins,hens,eggs,points')
 .eq('user_id',user.id)
@@ -205,8 +266,6 @@ msg('gamemsg','Farm load error: '+error.message);
 return;
 }
 
-// Create a zero-balance farm only when this user has no row.
-// Existing users' saved balances are never overwritten.
 if(!data){
 const {error:insertError}=await sb.from('game_state').insert({
 user_id:user.id,
@@ -234,7 +293,7 @@ data=newData;
 }
 
 ['coins','hens','eggs','points'].forEach(k=>{
-el(k).textContent=Number(data[k] ?? 0).toLocaleString();
+el(k).textContent=Number(data[k]??0).toLocaleString();
 });
 msg('gamemsg','Farm loaded successfully.');
 }
@@ -268,15 +327,69 @@ new Date(x.created_at).toLocaleString()+' — '+x.description+': '+(x.amount>0?'
 ).join('\n'):'No activity yet.');
 }
 
-/* Make functions available to the HTML buttons */
+/* ADMIN DASHBOARD */
+async function adminLoad(){
+if(!user||user.id!==ADMIN_UID){
+msg('adminMsg','Admin access denied.');
+return;
+}
+
+el('adminPanel').classList.remove('hidden');
+el('adminUsers').innerHTML='<tr><td colspan="5">Loading users...</td></tr>';
+msg('adminMsg','Loading...');
+
+const {data,error}=await sb.rpc('admin_get_users');
+
+if(error){
+el('adminUsers').innerHTML='<tr><td colspan="5">Could not load users.</td></tr>';
+msg('adminMsg','Admin error: '+error.message);
+return;
+}
+
+el('totalUsers').textContent=data.length;
+
+if(!data.length){
+el('adminUsers').innerHTML='<tr><td colspan="5">No users found.</td></tr>';
+msg('adminMsg','No registered users yet.');
+return;
+}
+
+el('adminUsers').replaceChildren();
+
+data.forEach(u=>{
+const tr=document.createElement('tr');
+
+[
+u.username||'Player',
+Number(u.coins||0).toLocaleString(),
+Number(u.hens||0).toLocaleString(),
+Number(u.eggs||0).toLocaleString(),
+Number(u.points||0).toLocaleString()
+].forEach(value=>{
+const td=document.createElement('td');
+td.textContent=value;
+tr.appendChild(td);
+});
+
+el('adminUsers').appendChild(tr);
+});
+
+msg('adminMsg','Users loaded successfully.');
+}
+
+function closeAdmin(){
+el('adminPanel').classList.add('hidden');
+}
+
 window.authAction=authAction;
 window.toggleMode=toggleMode;
 window.forgot=forgot;
 window.logout=logout;
 window.runAction=runAction;
 window.historyLoad=historyLoad;
+window.adminLoad=adminLoad;
+window.closeAdmin=closeAdmin;
 
-/* Connect Supabase */
 (async()=>{
 try{
 if(!window.supabase){
