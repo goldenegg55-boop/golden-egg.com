@@ -194,16 +194,49 @@ await historyLoad();
 }
 
 async function loadGame(){
-let {data,error}=await sb.from('game_state').select('*').eq('user_id',user.id).single();
+// Read the current user's farm first. Never update an existing record here.
+let {data,error}=await sb.from('game_state')
+.select('user_id,coins,hens,eggs,points')
+.eq('user_id',user.id)
+.maybeSingle();
 
 if(error){
 msg('gamemsg','Farm load error: '+error.message);
 return;
 }
 
-['coins','hens','eggs','points'].forEach(k=>{
-el(k).textContent=Number(data[k]).toLocaleString();
+// Create a zero-balance farm only when this user has no row.
+// Existing users' saved balances are never overwritten.
+if(!data){
+const {error:insertError}=await sb.from('game_state').insert({
+user_id:user.id,
+coins:0,
+hens:0,
+eggs:0,
+points:0
 });
+
+if(insertError){
+msg('gamemsg','Farm could not be created: '+insertError.message+' Check the game_state INSERT policy in Supabase.');
+return;
+}
+
+const {data:newData,error:reloadError}=await sb.from('game_state')
+.select('user_id,coins,hens,eggs,points')
+.eq('user_id',user.id)
+.single();
+
+if(reloadError){
+msg('gamemsg','Farm created, but could not reload: '+reloadError.message);
+return;
+}
+data=newData;
+}
+
+['coins','hens','eggs','points'].forEach(k=>{
+el(k).textContent=Number(data[k] ?? 0).toLocaleString();
+});
+msg('gamemsg','Farm loaded successfully.');
 }
 
 async function runAction(fn){
