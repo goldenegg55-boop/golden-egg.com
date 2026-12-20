@@ -1,2 +1,2 @@
-# golden-egg.co.
+# golden-egg.com
 Admin golden-egg
