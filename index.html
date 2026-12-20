@@ -848,8 +848,8 @@ async function loadMyRequests(){
 if(!user)return;
 
 try{
-const {data,error}=await sb.from('real_hen_requests')
-.select('id,quantity,real_reference,real_proof_data,status,created_at')
+const {data,error}=await sb.from('hen_requests')
+.select('id,quantity,real_reference,proof_data,status,created_at')
 .eq('user_id',user.id)
 .order('created_at',{ascending:false});
 
