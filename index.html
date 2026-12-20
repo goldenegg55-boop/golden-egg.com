@@ -121,23 +121,21 @@ input{width:100%;padding:13px;margin:7px 0;background:#0b1711;border:1px solid #
 
 <hr>
 
-<h3>🪙 Coin Requests</h3>
-<div id="adminRequests">Loading requests...</div>
-<div id="requestAdminMsg" class="status"></div>
+<h3>📷 Game Screenshot Reviews</h3>
+<div id="adminGameScreenshots">Loading screenshots...</div>
+<div id="gameScreenshotAdminMsg" class="status"></div>
 </section>
 
-<!-- USER COIN REQUEST -->
+<!-- GAME SCREENSHOT REVIEW: gameplay screenshots only -->
 <section class="panel">
-<h3>🪙 Request Virtual Coins</h3>
-<p class="muted">Request virtual game coins for your demo farm.</p>
-<input id="coinAmount" type="number" min="1" max="100000" step="1" placeholder="Enter coin amount">
-<button class="btn full" onclick="submitCoinRequest()">Submit Coin Request</button>
-<div id="coinRequestMsg" class="status"></div>
-
-<h3>My Coin Requests</h3>
-<button class="btn alt" onclick="loadMyRequests()">Refresh Requests</button>
-<div id="myRequests" class="activity">Loading...</div>
-<div class="notice">These are demo virtual coins only. They have no cash value and cannot be withdrawn.</div>
+<h3>📷 Game Screenshot Review</h3>
+<p class="muted">Upload a screenshot of your virtual farm for admin review. Do not upload payment receipts or personal documents.</p>
+<input id="gameScreenshot" type="file" accept="image/png,image/jpeg,image/webp">
+<button class="btn full" onclick="submitGameScreenshot()">Submit Game Screenshot</button>
+<div id="gameScreenshotMsg" class="status"></div>
+<h3>My Screenshot Submissions</h3>
+<button class="btn alt" onclick="loadMyGameScreenshots()">Refresh</button>
+<div id="myGameScreenshots" class="activity">Loading...</div>
 </section>
 
 <div class="stats">
@@ -264,7 +262,7 @@ el('adminButtonBox').classList.remove('hidden');
 }
 await loadGame();
 await historyLoad();
-await loadMyRequests();
+await loadMyGameScreenshots();
 }
 }
 
@@ -325,55 +323,6 @@ new Date(x.created_at).toLocaleString()+' — '+x.description+': '+(x.amount>0?'
 ).join('\n'):'No activity yet.');
 }
 
-/* USER COIN REQUESTS */
-async function submitCoinRequest(){
-if(!user)return;
-const amount=Number(el('coinAmount').value);
-if(!Number.isSafeInteger(amount)||amount<1||amount>100000){
-msg('coinRequestMsg','Enter a whole number from 1 to 100000.');
-return;
-}
-msg('coinRequestMsg','Submitting request...');
-const {error}=await sb.from('coin_requests').insert({
-user_id:user.id,
-amount:amount,
-status:'pending'
-});
-if(error){
-msg('coinRequestMsg','Request error: '+error.message);
-return;
-}
-el('coinAmount').value='';
-msg('coinRequestMsg','Your virtual coin request has been submitted!');
-await loadMyRequests();
-}
-
-async function loadMyRequests(){
-if(!user)return;
-const {data,error}=await sb.from('coin_requests')
-.select('amount,status,created_at')
-.eq('user_id',user.id)
-.order('created_at',{ascending:false}).limit(30);
-
-if(error){
-el('myRequests').textContent='Request history error: '+error.message;
-return;
-}
-if(!data.length){
-el('myRequests').textContent='No coin requests yet.';
-return;
-}
-el('myRequests').replaceChildren();
-data.forEach(r=>{
-const div=document.createElement('div');
-div.className='request-card';
-const date=new Date(r.created_at).toLocaleString();
-div.textContent='🪙 '+Number(r.amount).toLocaleString()+
-' coins — '+r.status.toUpperCase()+' — '+date;
-el('myRequests').appendChild(div);
-});
-}
-
 /* ADMIN USERS */
 async function adminLoad(){
 if(!user||user.id!==ADMIN_UID){
@@ -382,7 +331,7 @@ return;
 }
 el('adminPanel').classList.remove('hidden');
 await adminLoadUsers();
-await adminLoadRequests();
+await adminLoadGameScreenshots();
 }
 
 async function adminLoadUsers(){
@@ -414,69 +363,104 @@ el('adminUsers').appendChild(tr);
 msg('adminMsg','Users loaded successfully.');
 }
 
-/* ADMIN COIN REQUESTS */
-async function adminLoadRequests(){
-if(!user||user.id!==ADMIN_UID)return;
-el('adminRequests').textContent='Loading requests...';
-const {data,error}=await sb.rpc('admin_get_coin_requests');
-if(error){
-el('adminRequests').textContent='Could not load requests: '+error.message;
-return;
+/* GAME SCREENSHOT REVIEW */
+async function submitGameScreenshot(){
+if(!user)return;
+const input=el('gameScreenshot');
+const file=input.files && input.files[0];
+if(!file){msg('gameScreenshotMsg','Choose a farm screenshot first.');return;}
+if(!['image/jpeg','image/png','image/webp'].includes(file.type)){
+msg('gameScreenshotMsg','Please choose a JPG, PNG, or WEBP image.');return;
 }
-if(!data.length){
-el('adminRequests').textContent='No coin requests found.';
-return;
+if(file.size>5*1024*1024){
+msg('gameScreenshotMsg','Image must be 5 MB or smaller.');return;
 }
-el('adminRequests').replaceChildren();
-data.forEach(r=>{
+msg('gameScreenshotMsg','Uploading screenshot...');
+const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,'_');
+const path=user.id+'/'+Date.now()+'-'+safeName;
+const {error:uploadError}=await sb.storage.from('game-review-screenshots')
+.upload(path,file,{upsert:false,contentType:file.type});
+if(uploadError){msg('gameScreenshotMsg','Upload error: '+uploadError.message);return;}
+const {error:insertError}=await sb.from('game_screenshots').insert({
+user_id:user.id,screenshot_path:path,status:'pending'
+});
+if(insertError){msg('gameScreenshotMsg','Could not save submission: '+insertError.message);return;}
+input.value='';
+msg('gameScreenshotMsg','Screenshot submitted for game review.');
+await loadMyGameScreenshots();
+}
+
+async function loadMyGameScreenshots(){
+if(!user)return;
+const target=el('myGameScreenshots');
+target.textContent='Loading...';
+const {data,error}=await sb.from('game_screenshots')
+.select('status,created_at').eq('user_id',user.id)
+.order('created_at',{ascending:false}).limit(20);
+if(error){target.textContent='Could not load submissions: '+error.message;return;}
+if(!data||!data.length){target.textContent='No screenshots submitted yet.';return;}
+target.replaceChildren();
+data.forEach(item=>{
 const card=document.createElement('div');
 card.className='request-card';
+card.textContent='Screenshot — '+item.status.toUpperCase()+' — '+new Date(item.created_at).toLocaleString();
+target.appendChild(card);
+});
+}
 
+async function adminLoadGameScreenshots(){
+if(!user||user.id!==ADMIN_UID)return;
+const target=el('adminGameScreenshots');
+target.textContent='Loading screenshots...';
+const {data,error}=await sb.from('game_screenshots')
+.select('id,user_id,screenshot_path,status,created_at')
+.order('created_at',{ascending:false}).limit(50);
+if(error){target.textContent='Could not load screenshots: '+error.message;return;}
+if(!data||!data.length){target.textContent='No game screenshots submitted.';return;}
+target.replaceChildren();
+for(const item of data){
+const card=document.createElement('div');
+card.className='request-card';
 const details=document.createElement('div');
-details.textContent=(r.username||'Player')+' — '+
-Number(r.amount).toLocaleString()+' virtual coins — '+
-r.status.toUpperCase()+' — '+new Date(r.created_at).toLocaleString();
+details.textContent='Player ID: '+item.user_id+' — '+item.status.toUpperCase()+' — '+new Date(item.created_at).toLocaleString();
 card.appendChild(details);
-
-if(r.status==='pending'){
+const {data:urlData,error:urlError}=await sb.storage.from('game-review-screenshots')
+.createSignedUrl(item.screenshot_path,60);
+if(!urlError&&urlData?.signedUrl){
+const img=document.createElement('img');
+img.src=urlData.signedUrl;
+img.alt='Submitted virtual farm screenshot';
+img.style.cssText='display:block;width:100%;max-width:420px;margin-top:10px;border-radius:10px;';
+card.appendChild(img);
+}else{
+const note=document.createElement('p');
+note.textContent='Image preview unavailable: '+(urlError?.message||'Unknown error');
+card.appendChild(note);
+}
+if(item.status==='pending'){
 const actions=document.createElement('div');
 actions.className='request-actions';
-
-const approve=document.createElement('button');
-approve.className='btn';
-approve.textContent='Approve';
-approve.onclick=()=>reviewCoinRequest(r.request_id,'approved');
-
-const reject=document.createElement('button');
-reject.className='btn danger';
-reject.textContent='Reject';
-reject.onclick=()=>reviewCoinRequest(r.request_id,'rejected');
-
-actions.appendChild(approve);
-actions.appendChild(reject);
-card.appendChild(actions);
+const reviewed=document.createElement('button');
+reviewed.className='btn';reviewed.textContent='Reviewed';
+reviewed.onclick=()=>reviewGameScreenshot(item.id,'reviewed');
+const rejected=document.createElement('button');
+rejected.className='btn danger';rejected.textContent='Reject';
+rejected.onclick=()=>reviewGameScreenshot(item.id,'rejected');
+actions.appendChild(reviewed);actions.appendChild(rejected);card.appendChild(actions);
 }
-el('adminRequests').appendChild(card);
-});
+target.appendChild(card);
+}
 }
 
-async function reviewCoinRequest(id,decision){
+async function reviewGameScreenshot(id,status){
 if(!user||user.id!==ADMIN_UID)return;
-if(!confirm('Are you sure you want to '+decision+' this virtual coin request?'))return;
-
-msg('requestAdminMsg','Saving decision...');
-const {error}=await sb.rpc('admin_review_coin_request',{
-request_id:id,
-decision:decision
-});
-if(error){
-msg('requestAdminMsg','Review error: '+error.message);
-return;
-}
-msg('requestAdminMsg','Request '+decision+' successfully.');
-await adminLoadRequests();
-await adminLoadUsers();
-await loadGame();
+if(!confirm('Mark this game screenshot as '+status+'?'))return;
+msg('gameScreenshotAdminMsg','Saving review...');
+const {error}=await sb.rpc('admin_review_game_screenshot',{p_id:id,p_status:status});
+if(error){msg('gameScreenshotAdminMsg','Review error: '+error.message);return;}
+msg('gameScreenshotAdminMsg','Screenshot marked '+status+'.');
+await adminLoadGameScreenshots();
+await loadMyGameScreenshots();
 }
 
 function closeAdmin(){
@@ -491,10 +475,10 @@ window.runAction=runAction;
 window.historyLoad=historyLoad;
 window.adminLoad=adminLoad;
 window.adminLoadUsers=adminLoadUsers;
-window.adminLoadRequests=adminLoadRequests;
+
 window.closeAdmin=closeAdmin;
-window.submitCoinRequest=submitCoinRequest;
-window.loadMyRequests=loadMyRequests;
+window.submitGameScreenshot=submitGameScreenshot;
+window.loadMyGameScreenshots=loadMyGameScreenshots;
 
 (async()=>{
 try{
