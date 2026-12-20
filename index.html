@@ -6,42 +6,50 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Golden Egg</title>
 <style>
-:root{--bg:#0b1711;--p:#14271c;--g:#f2c75c;--m:#a9b9aa}
+:root{--bg:#fff2c9;--panel:#fffaf0;--orange:#ef6b0b;--orange2:#ff9d18;--green:#1b8b4b;--ink:#253b2d;--muted:#657367}
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(circle at top right,#25452c,#0b1711 55%);font-family:Arial;color:#f7f8f2}
-.wrap{max-width:950px;margin:auto;padding:18px}
-header,.row{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.brand{color:#ffe7a0;letter-spacing:2px}
-.panel,.stat{background:linear-gradient(145deg,#1a3424,#102117);border:1px solid #2b4935;border-radius:18px;padding:18px;margin:15px 0}
+body{margin:0;background:linear-gradient(180deg,#fff0bd,#fff9e8 55%,#f7e9bd);font-family:Arial,sans-serif;color:var(--ink)}
+.wrap{max-width:950px;margin:auto;padding:14px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;background:linear-gradient(110deg,#d94b05,#ffb51c);color:#fff;padding:18px;border-radius:0 0 22px 22px;margin:-14px -14px 18px;box-shadow:0 5px 0 #e8c17b}
+.brand{color:#fff;letter-spacing:1px;margin:0}
+header small{color:#fff5d9;font-weight:bold}
+.panel,.stat{background:var(--panel);border:1px solid #f2d4a7;border-radius:22px;padding:18px;margin:15px 0;box-shadow:0 5px 16px rgba(139,83,20,.08)}
 .auth{max-width:430px;margin:35px auto}
-.muted,small{color:var(--m)}
-input{width:100%;padding:13px;margin:7px 0;background:#0b1711;border:1px solid #2b4935;border-radius:10px;color:white}
-.btn{padding:12px;border:0;border-radius:10px;background:linear-gradient(135deg,#f6d77e,#dca52e);font-weight:bold;cursor:pointer}
-.alt{background:#294b32;color:white;border:1px solid #426c4a}
-.danger{background:#773a35;color:white}
+.muted,small{color:var(--muted)}
+input,select{width:100%;padding:13px;margin:7px 0;background:#fffdf7;border:1px solid #e8cba0;border-radius:12px;color:var(--ink)}
+.btn{padding:12px 16px;border:0;border-radius:13px;background:linear-gradient(135deg,#ffb629,#ed6908);color:white;font-weight:bold;cursor:pointer;box-shadow:0 3px 0 #c44d05}
+.alt{background:linear-gradient(135deg,#258d50,#146c3b);color:white;box-shadow:0 3px 0 #0f5930}
+.danger{background:#c94b39;color:white;box-shadow:0 3px 0 #913629}
 .full{width:100%;margin-top:9px}
 .hidden{display:none!important}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.stat{margin:0}
-.stat b{display:block;color:#ffe7a0;font-size:23px;margin-top:8px}
+.stat{margin:0;background:linear-gradient(145deg,#fffdf6,#ffedcf);border-color:#f0d3a8}
+.stat b{display:block;color:#d65308;font-size:25px;margin-top:8px}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.hen{text-align:center;background:#203b29;border-radius:14px;padding:14px}
-.emoji{font-size:36px}
-.status{color:#f6dfa0;font-size:13px;margin-top:10px;white-space:pre-wrap}
-.activity{font-size:13px;color:#a9b9aa;white-space:pre-wrap}
-.notice{font-size:12px;color:#f6dfa0;background:#2b2819;padding:12px;border-radius:10px;margin-top:12px}
+.hen{text-align:center;background:linear-gradient(145deg,#ffb12b,#ed6908);color:white;border-radius:18px;padding:16px;box-shadow:0 4px 0 #c65305}
+.hen .muted{color:#fff3d8}
+.emoji{font-size:38px}
+.status{color:#a94a08;font-size:13px;margin-top:10px;white-space:pre-wrap}
+.activity{font-size:13px;color:#596b5d;white-space:pre-wrap}
+.notice{font-size:12px;color:#80500c;background:#fff0c9;padding:12px;border-radius:12px;margin-top:12px}
 .admin-table{width:100%;border-collapse:collapse;font-size:13px;min-width:600px}
-.admin-table th,.admin-table td{padding:11px 8px;text-align:left;border-bottom:1px solid #35533c}
-.admin-table th{color:#ffe7a0}
+.admin-table th,.admin-table td{padding:11px 8px;text-align:left;border-bottom:1px solid #ecd4ad}
+.admin-table th{color:#bd4c06}
 .table-wrap{overflow-x:auto}
-.admin-count{font-size:22px;color:#ffe7a0;font-weight:bold}
-.request-card{background:#203b29;border-radius:12px;padding:12px;margin:10px 0}
+.admin-count{font-size:22px;color:#d65308;font-weight:bold}
+.request-card{background:#fff0d6;border:1px solid #f0d3a8;border-radius:14px;padding:12px;margin:10px 0}
 .request-actions{display:flex;gap:8px;margin-top:10px}
 .request-actions button{flex:1}
+#game>section:first-child{background:linear-gradient(115deg,#d94d05,#ffad18);color:white;border:0}
+#game>section:first-child .muted{color:#fff3d7}
+#game>section:first-child .btn{background:#fff7e5;color:#b84b05;box-shadow:none}
+#adminButtonBox{background:linear-gradient(120deg,#fff0c9,#ffe2a2)}
+footer{text-align:center;padding:18px;color:#68766a}
 @media(max-width:650px){
 .stats{grid-template-columns:repeat(2,1fr)}
 .grid{grid-template-columns:1fr}
 .wrap{padding:12px}
+header{margin:-12px -12px 16px;padding:16px}
 }
 </style>
 </head>
@@ -50,7 +58,7 @@ input{width:100%;padding:13px;margin:7px 0;background:#0b1711;border:1px solid #
 
 <header>
 <h2 class="brand">🥚 GOLDEN EGG</h2>
-<small>VIRTUAL FARM GAME</small>
+<small>FRESH FARM • VIRTUAL GAME</small>
 </header>
 
 <section id="auth" class="panel auth">
