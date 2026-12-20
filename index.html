@@ -343,11 +343,11 @@ Do not send fake money. No fake deposits or fake  payments are accepted.
 </div>
 
 <h3>🐔 Submit Virtual Hen Request</h3>
-<label for="Reference"> TRX ID / Reference</label>
-<input id="Reference" type="text" maxlength="40" placeholder="Enter fictional  reference">
+<label for="realReference"> TRX ID / Reference</label>
+<input id="realReference" type="text" maxlength="40" placeholder="Enter fictional  reference">
 
-<label for="Proof">Upload  proof picture</label>
-<input id="Proof" type="file" accept="image/jpeg,image/png,image/webp" onchange="previewProof(event)">
+<label for="realProof">Upload  proof picture</label>
+<input id="realProof" type="file" accept="image/jpeg,image/png,image/webp" onchange="previewProof(event)">
 <img id="proofPreview" class="proof-preview hidden" alt=" proof preview">
 
 <div class="notice">
@@ -779,7 +779,6 @@ msg('gamemsg','real sale error: '+e.message);
 }
 
 async function submitHenRequest(){
-alert('Submit button is working!');
 if(!user){
 
 msg('requestMsg','Please log in first.');
@@ -872,7 +871,7 @@ card.className='request-card';
 const details=document.createElement('p');
 details.textContent=
 'Request: '+item.quantity+' hen(s) |  reference: '+
-(item._reference||'')+
+(item.demo_reference||'')+
 ' | Status: '+String(item.status).toUpperCase();
 
 card.appendChild(details);
@@ -883,7 +882,7 @@ date.textContent=new Date(item.created_at).toLocaleString();
 card.appendChild(date);
 }
 
-addProofImage(card,item.real_proof_data,'Your uploaded real image');
+addProofImage(card,item.demo_proof_data,'Your uploaded real image');
 box.appendChild(card);
 });
 
