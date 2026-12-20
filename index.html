@@ -45,6 +45,15 @@ footer{text-align:center;padding:18px;color:#68766a}
 .purchase-detail label{display:block;text-align:left;font-weight:bold;color:#536357;margin-top:16px}
 .purchase-detail select{font-size:16px}
 .total-price{font-size:18px;font-weight:bold;color:#bd4c06;background:#ffedcf;border-radius:13px;padding:13px}
+
+.demo-payment{margin-top:22px;padding:16px;border:1px solid #efd2a6;border-radius:18px;background:#fff8e9;text-align:left}
+.demo-payment h3{text-align:center;color:#b84908}
+.demo-methods{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:15px 0}
+.demo-method{display:flex;align-items:center;flex-direction:column;gap:5px;padding:15px 8px;border:1px solid #ead4b4;border-radius:15px;background:white}
+.demo-brand{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;font-size:28px;font-weight:900;color:white}
+.easypaisa{background:#65a927}.jazzcash{background:#d92735}
+.demo-method small{font-size:11px}
+.demo-warning{padding:12px;border-radius:12px;background:#fff0c7;color:#87510b;font-size:12px;font-weight:bold;line-height:1.5}
 </style>
 </head>
 <body>
@@ -153,9 +162,9 @@ footer{text-align:center;padding:18px;color:#68766a}
         <div class="row"><div class="section-pill">🐔 BUY HENS</div><button class="btn alt" onclick="closeFarmActions()">Close</button></div>
         <div class="purchase-detail">
           <div class="emoji">🐔</div>
-          <h3>Classic Hen</h3>
-          <p class="muted">250 virtual coins per hen</p>
-          <label for="henQuantity">Select how many hens you want</label>
+          <h3>Select Your Quantity</h3>
+          <p class="muted">Demo price: Rs. 500 per hen</p>
+          <label for="henQuantity">How many hens do you want to buy?</label>
           <select id="henQuantity" onchange="updateHenTotal()">
             <option value="1">1 Hen</option><option value="2">2 Hens</option>
             <option value="3">3 Hens</option><option value="4">4 Hens</option>
@@ -163,8 +172,27 @@ footer{text-align:center;padding:18px;color:#68766a}
             <option value="7">7 Hens</option><option value="8">8 Hens</option>
             <option value="9">9 Hens</option><option value="10">10 Hens</option>
           </select>
-          <p id="henTotal" class="total-price">Total: 250 virtual coins</p>
-          <button class="btn full" onclick="buyHens()">Continue to Buy</button>
+          <p id="henTotal" class="total-price">Total: Rs. 500</p>
+
+          <div class="demo-payment">
+            <h3>Payment Method</h3>
+            <p class="muted">Demo preview only — no real payment is accepted.</p>
+            <div class="demo-methods">
+              <div class="demo-method"><span class="demo-brand easypaisa">e</span><b>EasyPaisa</b><small>Demo option</small></div>
+              <div class="demo-method"><span class="demo-brand jazzcash">J</span><b>JazzCash</b><small>Demo option</small></div>
+            </div>
+            <div class="demo-account" style="margin:12px 0;padding:14px;border:1px dashed #d9a441;border-radius:12px;background:#fff8e8;color:#33250b">
+              <div><b>JazzCash Demo Account Name:</b> Naseem bibi</div>
+              <div style="margin-top:6px"><b>JazzCash Demo Number:</b> 03711774027</div>
+              <small style="display:block;margin-top:8px">Fictional placeholder number — not a real wallet or payment account.</small>
+            </div>
+            <div class="official money">Official ONLY — Do not send money, enter a real transaction ID, or upload payment receipts. No fake payment is accepted.</div>
+            <label for="Real Trx"> TRX ID (optional sample text)</label>
+            <input id="Real Trx" placeholder="Example: DEMO-12345" autocomplete="off">
+            <label for="demoShot">Sample screenshot (not a payment receipt)</label>
+            <input id="demoShot" type="file" accept="image/png,image/jpeg,image/webp">
+            <button class="btn full" type="button" onclick="showInfo('Demo purchase','This is only a design preview. No payment was made and no hens were purchased.')">Preview Demo Purchase</button>
+          </div>
         </div>
       </section>
 
@@ -375,7 +403,7 @@ await historyLoad();
 
 function updateHenTotal(){
 const quantity=Number(el('henQuantity').value||1);
-el('henTotal').textContent='Total: '+(quantity*250).toLocaleString()+' virtual coins';
+el('henTotal').textContent='Total: Rs. '+(quantity*500).toLocaleString();
 }
 
 function openFarmAction(panelId){
