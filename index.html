@@ -468,7 +468,7 @@ const safeText=value=>String(value??'');
 DATABASE SETUP REQUIRED ONCE IN SUPABASE SQL EDITOR:
 
 ALTER TABLE public.demo_hen_requests
-ADD COLUMN IF NOT EXISTS real_proof_data text;
+ADD COLUMN IF NOT EXISTS demo_proof_data text;
 
 This adds a field for the compressed real image.
 Only upload fictional sample pictures, never real payment receipts.
@@ -807,11 +807,11 @@ const button=el('submitRequestBtn');
 button.disabled=true;
 msg('requestMsg','Submitting virtual real request...');
 
-const {error}=await sb.from('real_hen_requests').insert({
+const {error}=await sb.from('demo_hen_requests').insert({
 user_id:user.id,
 quantity:quantity,
-real_reference:reference,
-real_proof_data:selectedProofData,
+demo_reference:reference,
+demo_proof_data:selectedProofData,
 status:'pending'
 });
 
@@ -848,8 +848,8 @@ async function loadMyRequests(){
 if(!user)return;
 
 try{
-const {data,error}=await sb.from('hen_requests')
-.select('id,quantity,real_reference,proof_data,status,created_at')
+const {data,error}=await sb.from('demo_hen_requests')
+.select('id,quantity,demo_reference,demo_proof_data,status,created_at')
 .eq('user_id',user.id)
 .order('created_at',{ascending:false});
 
@@ -1038,7 +1038,7 @@ return;
 try{
 msg('adminMsg','Updating request...');
 
-const {error}=await sb.rpc('admin_review_real_hen_request',{
+const {error}=await sb.rpc('admin_review_demo_hen_request',{
 p_id:id,
 p_status:status
 });
