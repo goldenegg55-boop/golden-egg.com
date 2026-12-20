@@ -6,203 +6,227 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Golden Egg</title>
 <style>
-:root{--bg:#fff2c9;--panel:#fffaf0;--orange:#ef6b0b;--orange2:#ff9d18;--green:#1b8b4b;--ink:#253b2d;--muted:#657367}
+:root{--orange:#e85c08;--gold:#ffb51c;--green:#16834b;--ink:#263b2e;--muted:#68766b;--cream:#fff5d8}
 *{box-sizing:border-box}
-body{margin:0;background:linear-gradient(180deg,#fff0bd,#fff9e8 55%,#f7e9bd);font-family:Arial,sans-serif;color:var(--ink)}
+html{scroll-behavior:smooth}
+body{margin:0;background:linear-gradient(180deg,#fff0bd,#fff9e9 52%,#f6e6bd);font-family:Arial,sans-serif;color:var(--ink);padding-bottom:90px}
+.app-shell{max-width:980px;margin:auto}
+.topbar{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:17px 18px;background:linear-gradient(110deg,#d94704,#ffb51c);color:white;box-shadow:0 5px 0 #e9c37f}
+.top-brand{text-align:center;flex:1}.top-brand h2{margin:0;font-size:24px}.top-brand small{color:#fff5d8;font-weight:bold;letter-spacing:1px}
+.top-icon{width:48px;height:48px;border:1px solid #ffffff88;border-radius:15px;background:#ffffff2b;color:white;font-size:25px}
 .wrap{max-width:950px;margin:auto;padding:14px}
-header{display:flex;justify-content:space-between;align-items:center;gap:12px;background:linear-gradient(110deg,#d94b05,#ffb51c);color:#fff;padding:18px;border-radius:0 0 22px 22px;margin:-14px -14px 18px;box-shadow:0 5px 0 #e8c17b}
-.brand{color:#fff;letter-spacing:1px;margin:0}
-header small{color:#fff5d9;font-weight:bold}
-.panel,.stat{background:var(--panel);border:1px solid #f2d4a7;border-radius:22px;padding:18px;margin:15px 0;box-shadow:0 5px 16px rgba(139,83,20,.08)}
-.auth{max-width:430px;margin:35px auto}
-.muted,small{color:var(--muted)}
+.panel,.stat,.quick-panel{background:#fffdf6;border:1px solid #f0d3a8;border-radius:23px;padding:18px;margin:15px 0;box-shadow:0 5px 16px #8b531414}
+.auth{max-width:430px;margin:35px auto}.muted,small{color:var(--muted)}
 input,select{width:100%;padding:13px;margin:7px 0;background:#fffdf7;border:1px solid #e8cba0;border-radius:12px;color:var(--ink)}
 .btn{padding:12px 16px;border:0;border-radius:13px;background:linear-gradient(135deg,#ffb629,#ed6908);color:white;font-weight:bold;cursor:pointer;box-shadow:0 3px 0 #c44d05}
-.alt{background:linear-gradient(135deg,#258d50,#146c3b);color:white;box-shadow:0 3px 0 #0f5930}
-.danger{background:#c94b39;color:white;box-shadow:0 3px 0 #913629}
-.full{width:100%;margin-top:9px}
-.hidden{display:none!important}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.stat{margin:0;background:linear-gradient(145deg,#fffdf6,#ffedcf);border-color:#f0d3a8}
-.stat b{display:block;color:#d65308;font-size:25px;margin-top:8px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.hen{text-align:center;background:linear-gradient(145deg,#ffb12b,#ed6908);color:white;border-radius:18px;padding:16px;box-shadow:0 4px 0 #c65305}
-.hen .muted{color:#fff3d8}
-.emoji{font-size:38px}
-.status{color:#a94a08;font-size:13px;margin-top:10px;white-space:pre-wrap}
-.activity{font-size:13px;color:#596b5d;white-space:pre-wrap}
-.notice{font-size:12px;color:#80500c;background:#fff0c9;padding:12px;border-radius:12px;margin-top:12px}
-.admin-table{width:100%;border-collapse:collapse;font-size:13px;min-width:600px}
-.admin-table th,.admin-table td{padding:11px 8px;text-align:left;border-bottom:1px solid #ecd4ad}
-.admin-table th{color:#bd4c06}
-.table-wrap{overflow-x:auto}
-.admin-count{font-size:22px;color:#d65308;font-weight:bold}
-.request-card{background:#fff0d6;border:1px solid #f0d3a8;border-radius:14px;padding:12px;margin:10px 0}
-.request-actions{display:flex;gap:8px;margin-top:10px}
-.request-actions button{flex:1}
-#game>section:first-child{background:linear-gradient(115deg,#d94d05,#ffad18);color:white;border:0}
-#game>section:first-child .muted{color:#fff3d7}
-#game>section:first-child .btn{background:#fff7e5;color:#b84b05;box-shadow:none}
-#adminButtonBox{background:linear-gradient(120deg,#fff0c9,#ffe2a2)}
+.alt{background:linear-gradient(135deg,#258d50,#146c3b);box-shadow:0 3px 0 #0f5930}.danger{background:#c94b39}.full{width:100%;margin-top:9px}.hidden{display:none!important}
+.profile-card{display:grid;grid-template-columns:1fr 70px 1fr;align-items:center;gap:12px;margin:18px 0;padding:22px;border-radius:25px;background:linear-gradient(110deg,#d94d05,#ffb51c);color:white}
+.profile-card small{color:#fff1ce;font-weight:bold;letter-spacing:1px}.profile-card h3{margin:7px 0 0;font-size:20px}.profile-avatar{display:grid;place-items:center;width:65px;height:65px;border:4px double white;border-radius:50%;background:#fff4d9;color:#c74c08;font-size:34px}.ref-by{text-align:right}.ref-by b{display:block;margin-top:7px;color:#fff6d8}
+.egg-hero{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:18px 0;padding:25px 28px;border:5px solid #f4d09c;border-radius:35px;background:linear-gradient(110deg,#fffdf7,#ff8a19);box-shadow:0 5px 15px #a85b171c}
+.egg-hero strong{display:block;font-size:76px;line-height:1;color:#d34e08}.egg-hero h3{margin:7px 0 0;letter-spacing:3px;font-size:17px}.hero-eggs{font-size:65px;white-space:nowrap}
+.feature-pills{display:grid;grid-template-columns:1.3fr .9fr;gap:12px;margin:14px 0}.feature-pills div{padding:20px 12px;text-align:center;border-radius:45px;background:linear-gradient(110deg,#e65a07,#f17a0b);color:white;font-weight:bold}
+.action-tiles{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:18px 0}.tile{position:relative;overflow:hidden;min-height:300px;border:0;border-radius:35px;padding:22px;text-align:left;color:white;display:flex;flex-direction:column;align-items:flex-start;box-shadow:0 6px 0 #b84c0a}.buy-tile{background:linear-gradient(145deg,#ff9d13,#ed5700)}.sell-tile{background:linear-gradient(145deg,#48ec65,#08a83b);box-shadow:0 6px 0 #087b30}.tile-tag{padding:8px 16px;border-radius:30px;background:#8f4808;font-weight:bold;letter-spacing:2px}.tile b{font-size:37px;margin-top:10px}.tile small{color:white;font-size:15px}.tile-art{align-self:flex-end;margin-top:auto;font-size:100px}
+.totals-panel{display:grid;grid-template-columns:1fr 1fr;text-align:center;padding:25px 12px}.total-box{padding:12px;border-right:1px solid #f0d3a8}.total-box:last-child{border:0}.total-box span{display:block;padding:12px;border-radius:35px;background:#ffead5;color:#bb4b0a;font-weight:bold;letter-spacing:3px}.total-box strong{display:block;font-size:36px;margin:15px 0 4px}.green-total span{background:#e1f0dc;color:#17663b}
+.section-pill{display:inline-block;padding:12px 20px;border-radius:30px;background:linear-gradient(110deg,#e85c08,#c94305);color:white;font-weight:bold;letter-spacing:1px;margin-bottom:12px}
+.ref-link-row{display:flex;gap:9px;align-items:center}.ref-link-row input{flex:1;min-width:0}.bonus-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:22px}.bonus-tile{border:0;border-radius:25px;padding:22px 10px;background:linear-gradient(135deg,#ffca19,#e49a00);color:white;font-size:27px;box-shadow:0 5px 0 #a97800}.bonus-tile b{display:block;font-size:18px;margin-top:7px}.gift-tile{background:linear-gradient(135deg,#a46aff,#6926cb);box-shadow:0 5px 0 #4d1a9b}
+.quick-panel{padding:20px}.quick-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px 8px}.quick-grid button{border:0;background:transparent;color:#56645a;font-weight:bold;display:flex;align-items:center;flex-direction:column;gap:7px}.quick-grid span{display:grid;place-items:center;width:65px;height:65px;border-radius:20px;background:linear-gradient(145deg,#ffad17,#ed6208);color:white;font-size:27px;box-shadow:0 4px 0 #bd5108}.quick-grid button:nth-child(3n+2) span{background:linear-gradient(145deg,#42d85c,#079b3b);box-shadow:0 4px 0 #08762e}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.hen{text-align:center;background:linear-gradient(145deg,#ffb12b,#ed6908);color:white;border-radius:18px;padding:16px;box-shadow:0 4px 0 #c65305}.hen .muted{color:#fff3d8}.hen label{display:block;color:white;font-size:13px}.emoji{font-size:38px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.stat{margin:0;background:linear-gradient(145deg,#fffdf6,#ffedcf)}.stat b{display:block;color:#d65308;font-size:25px;margin-top:8px}
+.status{color:#a94a08;font-size:13px;margin-top:10px;white-space:pre-wrap}.activity{font-size:13px;color:#596b5d;white-space:pre-wrap}.notice{font-size:12px;color:#80500c;background:#fff0c9;padding:12px;border-radius:12px;margin-top:12px}
+.request-card{background:#fff0d6;border:1px solid #f0d3a8;border-radius:14px;padding:12px;margin:10px 0}.request-actions{display:flex;gap:8px;margin-top:10px}.request-actions button{flex:1}
+.admin-table{width:100%;border-collapse:collapse;font-size:13px;min-width:600px}.admin-table th,.admin-table td{padding:11px 8px;text-align:left;border-bottom:1px solid #ecd4ad}.admin-table th{color:#bd4c06}.table-wrap{overflow-x:auto}.admin-count{font-size:22px;color:#d65308;font-weight:bold}
+.bottom-nav{position:fixed;z-index:10;bottom:12px;left:50%;transform:translateX(-50%);width:min(94%,620px);display:flex;justify-content:space-around;align-items:center;padding:8px;background:#fffefa;border:1px solid #ead9b8;border-radius:35px;box-shadow:0 5px 22px #45351b30}.bottom-nav button{border:0;background:transparent;color:#829087;font-size:25px;display:flex;flex-direction:column;align-items:center;gap:2px}.bottom-nav small{font-size:10px}.bottom-nav .nav-center{background:#13824b;color:white;border:5px solid white;border-radius:50%;width:65px;height:65px;justify-content:center;margin-top:-27px;box-shadow:0 3px 12px #999}
 footer{text-align:center;padding:18px;color:#68766a}
-@media(max-width:650px){
-.stats{grid-template-columns:repeat(2,1fr)}
-.grid{grid-template-columns:1fr}
-.wrap{padding:12px}
-header{margin:-12px -12px 16px;padding:16px}
-}
+@media(max-width:650px){.wrap{padding:12px}.topbar{padding:15px 12px}.top-brand h2{font-size:20px}.top-brand small{font-size:10px}.profile-card{padding:17px;grid-template-columns:1fr 58px 1fr}.profile-avatar{width:55px;height:55px;font-size:28px}.egg-hero{padding:20px}.egg-hero strong{font-size:65px}.hero-eggs{font-size:48px}.action-tiles{gap:12px}.tile{min-height:255px;padding:17px;border-radius:27px}.tile b{font-size:30px}.tile-art{font-size:75px}.grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.quick-grid{gap:17px 5px}.quick-grid span{width:57px;height:57px}.feature-pills div{padding:17px 8px;font-size:13px}.totals-panel{padding:18px 6px}.total-box span{font-size:11px;letter-spacing:1px}.ref-link-row{flex-wrap:wrap}.ref-link-row input{width:100%}}
 </style>
 </head>
 <body>
-<div class="wrap">
+<div class="app-shell">
+  <header class="topbar">
+    <button class="top-icon" type="button" aria-label="Menu" onclick="document.getElementById('quickAccess').scrollIntoView({behavior:'smooth'})">☰</button>
+    <div class="top-brand">
+      <h2>🥚 GOLDEN EGG</h2>
+      <small>FRESH FARM • VIRTUAL GAME</small>
+    </div>
+    <button class="top-icon" type="button" aria-label="Profile" onclick="document.getElementById('profileCard').scrollIntoView({behavior:'smooth'})">♟</button>
+  </header>
 
-<header>
-<h2 class="brand">🥚 GOLDEN EGG</h2>
-<small>FRESH FARM • VIRTUAL GAME</small>
-</header>
+  <main class="wrap">
+    <section id="auth" class="panel auth">
+      <h2 id="heading">Create your account</h2>
+      <p class="muted">Sign up or log in to access your saved farm.</p>
+      <input id="username" placeholder="Username" maxlength="30">
+      <input id="email" type="email" placeholder="Email address">
+      <input id="password" type="password" placeholder="Password (8+ characters)">
+      <button class="btn full" id="authbtn" onclick="authAction()">Create account</button>
+      <button class="btn alt full" onclick="toggleMode()" id="toggle">Already registered? Login</button>
+      <button class="btn alt full" onclick="forgot()">Forgot password?</button>
+      <div id="authmsg" class="status"></div>
+      <div class="notice">Virtual game only. No cash deposits or withdrawals. Never share your password.</div>
+    </section>
 
-<section id="auth" class="panel auth">
-<h2 id="heading">Create your account</h2>
-<p class="muted">Sign up or log in to access your saved farm.</p>
-<input id="username" placeholder="Username" maxlength="30">
-<input id="email" type="email" placeholder="Email address">
-<input id="password" type="password" placeholder="Password (8+ characters)">
-<button class="btn full" id="authbtn" onclick="authAction()">Create account</button>
-<button class="btn alt full" onclick="toggleMode()" id="toggle">Already registered? Login</button>
-<button class="btn alt full" onclick="forgot()">Forgot password?</button>
-<div id="authmsg" class="status"></div>
-<div class="notice">Virtual coins only. No cash deposits or withdrawals. Never share your password.</div>
-</section>
+    <section id="game" class="hidden">
+      <section id="profileCard" class="profile-card">
+        <div>
+          <small>USERNAME</small>
+          <h3 id="welcome">Player</h3>
+        </div>
+        <div class="profile-avatar">♟</div>
+        <div class="ref-by"><small>FARM STATUS</small><b>ACTIVE</b></div>
+      </section>
 
-<section id="game" class="hidden">
+      <section class="egg-hero">
+        <div>
+          <strong id="eggsHero">0</strong>
+          <h3>AVAILABLE EGGS</h3>
+        </div>
+        <div class="hero-eggs">🥚🐣🥚</div>
+      </section>
 
-<section class="panel">
-<div class="row">
-<h2>My Farm 🌱</h2>
-<button class="btn alt" onclick="logout()">Logout</button>
-</div>
-<p class="muted">Welcome, <b id="welcome"></b>. Your progress is saved.</p>
-</section>
+      <div class="feature-pills">
+        <div>🥚 Fresh virtual eggs</div>
+        <div>🌿 Daily farm game</div>
+      </div>
 
-<section id="adminButtonBox" class="panel hidden">
-<div class="row">
-<div>
-<h3>👑 Admin Dashboard</h3>
-<p class="muted">Manage and view registered players.</p>
-</div>
-<button class="btn" onclick="adminLoad()">Open Admin</button>
-</div>
-</section>
+      <section class="action-tiles">
+        <button class="tile buy-tile" onclick="document.getElementById('henMarket').scrollIntoView({behavior:'smooth'})">
+          <span class="tile-tag">BUY</span>
+          <b>HENS</b>
+          <small>Grow your virtual farm</small>
+          <span class="tile-art">🐔</span>
+        </button>
+        <button class="tile sell-tile" onclick="document.getElementById('henMarket').scrollIntoView({behavior:'smooth'})">
+          <span class="tile-tag">EXCHANGE</span>
+          <b>EGGS</b>
+          <small>Exchange eggs for virtual coins</small>
+          <span class="tile-art">🧺🥚</span>
+        </button>
+      </section>
 
-<section id="adminPanel" class="panel hidden">
-<div class="row">
-<h2>👑 Admin Dashboard</h2>
-<button class="btn alt" onclick="closeAdmin()">Close</button>
-</div>
+      <section class="panel totals-panel">
+        <div class="total-box">
+          <span>TOTAL HENS</span>
+          <strong id="totalHens">0</strong>
+          <small>In your farm</small>
+        </div>
+        <div class="total-box green-total">
+          <span>TOTAL POINTS</span>
+          <strong id="totalPoints">0</strong>
+          <small>Virtual game points</small>
+        </div>
+      </section>
 
-<p class="muted">Registered Players</p>
-<div class="stat">
-<small>Total Users</small>
-<b class="admin-count" id="totalUsers">0</b>
-</div>
+      <section class="panel referral-panel">
+        <div class="section-pill">🔗 FARM SHARE LINK</div>
+        <p class="muted">Share the game with friends.</p>
+        <div class="ref-link-row">
+          <input id="referralLink" readonly value="Golden Egg virtual farm game">
+          <button class="btn" onclick="copyReferral()">Copy</button>
+        </div>
+        <div class="muted">Invite friends to try the virtual farm.</div>
+        <div class="bonus-grid">
+          <button class="bonus-tile" onclick="showInfo('Team Bonus','Virtual game feature coming soon.')">🏆<b>TEAM BONUS</b></button>
+          <button class="bonus-tile gift-tile" onclick="showInfo('Game Gifts','Virtual game gifts coming soon.')">🎁<b>GAME GIFTS</b></button>
+        </div>
+      </section>
 
-<div class="row">
-<h3>Users List</h3>
-<button class="btn alt" onclick="adminLoadUsers()">Refresh</button>
-</div>
+      <section class="quick-panel" id="quickAccess">
+        <div class="section-pill">✦ QUICK ACCESS</div>
+        <div class="quick-grid">
+          <button onclick="document.getElementById('historyPanel').scrollIntoView({behavior:'smooth'})"><span>↔</span>Transactions</button>
+          <button onclick="document.getElementById('henMarket').scrollIntoView({behavior:'smooth'})"><span>🛒</span>Purchases</button>
+          <button onclick="document.getElementById('henMarket').scrollIntoView({behavior:'smooth'})"><span>🐔</span>Active Hens</button>
+          <button onclick="document.getElementById('referralPanel').scrollIntoView({behavior:'smooth'})"><span>👥</span>Referrals</button>
+          <button onclick="showInfo('Settings','Account settings can be added here.')"><span>☷</span>Settings</button>
+          <button onclick="showInfo('Farm Help','This is a virtual farming game.')"><span>❔</span>Help</button>
+        </div>
+      </section>
 
-<div class="table-wrap">
-<table class="admin-table">
-<thead>
-<tr>
-<th>Username</th>
-<th>Coins</th>
-<th>Hens</th>
-<th>Eggs</th>
-<th>Points</th>
-</tr>
-</thead>
-<tbody id="adminUsers"></tbody>
-</table>
-</div>
-<div id="adminMsg" class="status"></div>
+      <section class="panel" id="henMarket">
+        <div class="section-pill">🐔 HEN MARKET & FARM</div>
+        <div class="grid">
+          <div class="hen">
+            <div class="emoji">🐔</div>
+            <b>Classic Hen</b>
+            <p class="muted">250 virtual coins each</p>
+            <label for="henQuantity">Select quantity</label>
+            <select id="henQuantity" onchange="updateHenTotal()">
+              <option value="1">1 Hen</option><option value="2">2 Hens</option>
+              <option value="3">3 Hens</option><option value="4">4 Hens</option>
+              <option value="5">5 Hens</option><option value="6">6 Hens</option>
+              <option value="7">7 Hens</option><option value="8">8 Hens</option>
+              <option value="9">9 Hens</option><option value="10">10 Hens</option>
+            </select>
+            <p id="henTotal" class="muted">Total: 250 virtual coins</p>
+            <button class="btn full" onclick="buyHens()">Buy Selected Hens</button>
+          </div>
+          <div class="hen">
+            <div class="emoji">🥚</div>
+            <b>Collect Eggs</b>
+            <p class="muted">2 eggs per hen</p>
+            <button class="btn full" onclick="runAction('collect_farm_eggs')">Collect Eggs</button>
+          </div>
+          <div class="hen">
+            <div class="emoji">🧺</div>
+            <b>Exchange Eggs</b>
+            <p class="muted">10 virtual coins per egg</p>
+            <button class="btn full" onclick="runAction('exchange_farm_eggs')">Exchange Eggs</button>
+          </div>
+        </div>
+        <div id="gamemsg" class="status"></div>
+      </section>
 
-<hr>
+      <section class="stats">
+        <div class="stat">🪙<small>VIRTUAL COINS</small><b id="coins">—</b></div>
+        <div class="stat">🐔<small>HENS</small><b id="hens">—</b></div>
+        <div class="stat">🥚<small>EGGS</small><b id="eggs">—</b></div>
+        <div class="stat">⭐<small>POINTS</small><b id="points">—</b></div>
+      </section>
 
-<h3>📷 Game Screenshot Reviews</h3>
-<div id="adminGameScreenshots">Loading screenshots...</div>
-<div id="gameScreenshotAdminMsg" class="status"></div>
-</section>
+      <section class="panel screenshot-panel">
+        <div class="section-pill">📷 GAME SCREENSHOT REVIEW</div>
+        <p class="muted">Upload a screenshot of your virtual farm for admin review. Do not upload payment receipts or personal documents.</p>
+        <input id="gameScreenshot" type="file" accept="image/png,image/jpeg,image/webp">
+        <button class="btn full" onclick="submitGameScreenshot()">Submit Game Screenshot</button>
+        <div id="gameScreenshotMsg" class="status"></div>
+        <h3>My Screenshot Submissions</h3>
+        <button class="btn alt" onclick="loadMyGameScreenshots()">Refresh</button>
+        <div id="myGameScreenshots" class="activity">Loading...</div>
+      </section>
 
-<!-- GAME SCREENSHOT REVIEW: gameplay screenshots only -->
-<section class="panel">
-<h3>📷 Game Screenshot Review</h3>
-<p class="muted">Upload a screenshot of your virtual farm for admin review. Do not upload payment receipts or personal documents.</p>
-<input id="gameScreenshot" type="file" accept="image/png,image/jpeg,image/webp">
-<button class="btn full" onclick="submitGameScreenshot()">Submit Game Screenshot</button>
-<div id="gameScreenshotMsg" class="status"></div>
-<h3>My Screenshot Submissions</h3>
-<button class="btn alt" onclick="loadMyGameScreenshots()">Refresh</button>
-<div id="myGameScreenshots" class="activity">Loading...</div>
-</section>
+      <section id="adminButtonBox" class="panel hidden">
+        <div class="row"><div><h3>👑 Admin Dashboard</h3><p class="muted">Manage and view registered players.</p></div>
+        <button class="btn" onclick="adminLoad()">Open Admin</button></div>
+      </section>
 
-<div class="stats">
-<div class="stat">🪙<small>Coins</small><b id="coins">—</b></div>
-<div class="stat">🐔<small>Hens</small><b id="hens">—</b></div>
-<div class="stat">🥚<small>Eggs</small><b id="eggs">—</b></div>
-<div class="stat">⭐<small>Points</small><b id="points">—</b></div>
-</div>
+      <section id="adminPanel" class="panel hidden">
+        <div class="row"><h2>👑 Admin Dashboard</h2><button class="btn alt" onclick="closeAdmin()">Close</button></div>
+        <p class="muted">Registered Players</p>
+        <div class="stat"><small>Total Users</small><b class="admin-count" id="totalUsers">0</b></div>
+        <div class="row"><h3>Users List</h3><button class="btn alt" onclick="adminLoadUsers()">Refresh</button></div>
+        <div class="table-wrap"><table class="admin-table"><thead><tr><th>Username</th><th>Coins</th><th>Hens</th><th>Eggs</th><th>Points</th></tr></thead><tbody id="adminUsers"></tbody></table></div>
+        <div id="adminMsg" class="status"></div>
+        <hr>
+        <h3>📷 Game Screenshot Reviews</h3>
+        <div id="adminGameScreenshots">Loading screenshots...</div>
+        <div id="gameScreenshotAdminMsg" class="status"></div>
+      </section>
 
-<section class="panel">
-<h3>Hen Market & Farm</h3>
-<div class="grid">
-<div class="hen">
-<div class="emoji">🐔</div>
-<b>Classic Hen</b>
-<p class="muted">250 virtual coins each</p>
-<label for="henQuantity">Select quantity</label>
-<select id="henQuantity" onchange="updateHenTotal()" style="width:100%;padding:12px;margin:7px 0;background:#0b1711;border:1px solid #2b4935;border-radius:10px;color:white">
-<option value="1">1 Hen</option>
-<option value="2">2 Hens</option>
-<option value="3">3 Hens</option>
-<option value="4">4 Hens</option>
-<option value="5">5 Hens</option>
-<option value="6">6 Hens</option>
-<option value="7">7 Hens</option>
-<option value="8">8 Hens</option>
-<option value="9">9 Hens</option>
-<option value="10">10 Hens</option>
-</select>
-<p id="henTotal" class="muted">Total: 250 virtual coins</p>
-<button class="btn full" onclick="buyHens()">Buy Selected Hens</button>
-</div>
-<div class="hen">
-<div class="emoji">🥚</div>
-<b>Collect Eggs</b>
-<p class="muted">2 eggs per hen</p>
-<button class="btn full" onclick="runAction('collect_farm_eggs')">Collect</button>
-</div>
-<div class="hen">
-<div class="emoji">🧺</div>
-<b>Exchange Eggs</b>
-<p class="muted">10 coins per egg</p>
-<button class="btn full" onclick="runAction('exchange_farm_eggs')">Exchange</button>
-</div>
-</div>
-<div id="gamemsg" class="status"></div>
-</section>
+      <section class="panel" id="historyPanel">
+        <div class="row"><h3>Recent Transactions</h3><button class="btn alt" onclick="historyLoad()">Refresh</button></div>
+        <div id="history" class="activity">Loading...</div>
+      </section>
+    </section>
+    <footer>Golden Egg · Virtual Farm Game</footer>
+  </main>
 
-<section class="panel">
-<div class="row">
-<h3>Recent Activity</h3>
-<button class="btn alt" onclick="historyLoad()">Refresh</button>
-</div>
-<div id="history" class="activity">Loading…</div>
-</section>
-
-</section>
-
-<footer class="muted">Golden Egg · Demo virtual farming game</footer>
+  <nav class="bottom-nav hidden" id="bottomNav">
+    <button onclick="window.scrollTo({top:0,behavior:'smooth'})">⌂<small>Home</small></button>
+    <button onclick="document.getElementById('quickAccess').scrollIntoView({behavior:'smooth'})">♟<small>Players</small></button>
+    <button class="nav-center" onclick="document.getElementById('henMarket').scrollIntoView({behavior:'smooth'})">▱<small>Farm</small></button>
+    <button onclick="document.getElementById('historyPanel').scrollIntoView({behavior:'smooth'})">◷<small>History</small></button>
+    <button onclick="logout()">⇥<small>Logout</small></button>
+  </nav>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -274,11 +298,14 @@ async function sessionView(s){
 user=s?.user||null;
 el('auth').classList.toggle('hidden',!!user);
 el('game').classList.toggle('hidden',!user);
+el('bottomNav').classList.toggle('hidden',!user);
 el('adminPanel').classList.add('hidden');
 el('adminButtonBox').classList.add('hidden');
 
 if(user){
 el('welcome').textContent=user.user_metadata?.username||'Player';
+el('bottomNav').classList.remove('hidden');
+el('referralLink').value=window.location.origin+window.location.pathname+'?ref='+encodeURIComponent(user.user_metadata?.username||'player');
 if(user.id===ADMIN_UID){
 el('adminButtonBox').classList.remove('hidden');
 }
@@ -315,6 +342,9 @@ return;
 }
 data=newData;
 }
+el('eggsHero').textContent=Number(data.eggs??0).toLocaleString();
+el('totalHens').textContent=Number(data.hens??0).toLocaleString();
+el('totalPoints').textContent=Number(data.points??0).toLocaleString();
 ['coins','hens','eggs','points'].forEach(k=>{
 el(k).textContent=Number(data[k]??0).toLocaleString();
 });
@@ -525,7 +555,16 @@ function closeAdmin(){
 el('adminPanel').classList.add('hidden');
 }
 
-window.authAction=authAction;
+function copyReferral(){
+const input=el('referralLink');
+input.select();
+input.setSelectionRange(0,99999);
+if(navigator.clipboard&&navigator.clipboard.writeText){
+navigator.clipboard.writeText(input.value).then(()=>alert('Referral link copied!')).catch(()=>alert('Select and copy the referral link.'));
+}else{alert('Select and copy the referral link.');}
+}
+function showInfo(title,detail){alert(title+'\\n'+detail);}
+window.copyReferral=copyReferral;\nwindow.showInfo=showInfo;\nwindow.authAction=authAction;
 window.toggleMode=toggleMode;
 window.forgot=forgot;
 window.logout=logout;
