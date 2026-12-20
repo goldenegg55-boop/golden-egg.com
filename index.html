@@ -38,6 +38,13 @@ input,select{width:100%;padding:13px;margin:7px 0;background:#fffdf7;border:1px 
 .bottom-nav{position:fixed;z-index:10;bottom:12px;left:50%;transform:translateX(-50%);width:min(94%,620px);display:flex;justify-content:space-around;align-items:center;padding:8px;background:#fffefa;border:1px solid #ead9b8;border-radius:35px;box-shadow:0 5px 22px #45351b30}.bottom-nav button{border:0;background:transparent;color:#829087;font-size:25px;display:flex;flex-direction:column;align-items:center;gap:2px}.bottom-nav small{font-size:10px}.bottom-nav .nav-center{background:#13824b;color:white;border:5px solid white;border-radius:50%;width:65px;height:65px;justify-content:center;margin-top:-27px;box-shadow:0 3px 12px #999}
 footer{text-align:center;padding:18px;color:#68766a}
 @media(max-width:650px){.wrap{padding:12px}.topbar{padding:15px 12px}.top-brand h2{font-size:20px}.top-brand small{font-size:10px}.profile-card{padding:17px;grid-template-columns:1fr 58px 1fr}.profile-avatar{width:55px;height:55px;font-size:28px}.egg-hero{padding:20px}.egg-hero strong{font-size:65px}.hero-eggs{font-size:48px}.action-tiles{gap:12px}.tile{min-height:255px;padding:17px;border-radius:27px}.tile b{font-size:30px}.tile-art{font-size:75px}.grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.quick-grid{gap:17px 5px}.quick-grid span{width:57px;height:57px}.feature-pills div{padding:17px 8px;font-size:13px}.totals-panel{padding:18px 6px}.total-box span{font-size:11px;letter-spacing:1px}.ref-link-row{flex-wrap:wrap}.ref-link-row input{width:100%}}
+
+.farm-action-panel{border:2px solid #f0c98d;background:linear-gradient(145deg,#fffdf7,#fff0d3)}
+.purchase-detail{max-width:520px;margin:0 auto;text-align:center;padding:10px 4px}
+.purchase-detail .emoji{font-size:58px}
+.purchase-detail label{display:block;text-align:left;font-weight:bold;color:#536357;margin-top:16px}
+.purchase-detail select{font-size:16px}
+.total-price{font-size:18px;font-weight:bold;color:#bd4c06;background:#ffedcf;border-radius:13px;padding:13px}
 </style>
 </head>
 <body>
@@ -89,13 +96,13 @@ footer{text-align:center;padding:18px;color:#68766a}
       </div>
 
       <section class="action-tiles">
-        <button class="tile buy-tile" onclick="document.getElementById('henMarket').scrollIntoView({behavior:'smooth'})">
+        <button class="tile buy-tile" onclick="openFarmAction('buyPanel')">
           <span class="tile-tag">BUY</span>
           <b>HENS</b>
           <small>Grow your virtual farm</small>
           <span class="tile-art">🐔</span>
         </button>
-        <button class="tile sell-tile" onclick="document.getElementById('henMarket').scrollIntoView({behavior:'smooth'})">
+        <button class="tile sell-tile" onclick="openFarmAction('sellPanel')">
           <span class="tile-tag">EXCHANGE</span>
           <b>EGGS</b>
           <small>Exchange eggs for virtual coins</small>
@@ -142,39 +149,41 @@ footer{text-align:center;padding:18px;color:#68766a}
         </div>
       </section>
 
-      <section class="panel" id="henMarket">
-        <div class="section-pill">🐔 HEN MARKET & FARM</div>
-        <div class="grid">
-          <div class="hen">
-            <div class="emoji">🐔</div>
-            <b>Classic Hen</b>
-            <p class="muted">250 virtual coins each</p>
-            <label for="henQuantity">Select quantity</label>
-            <select id="henQuantity" onchange="updateHenTotal()">
-              <option value="1">1 Hen</option><option value="2">2 Hens</option>
-              <option value="3">3 Hens</option><option value="4">4 Hens</option>
-              <option value="5">5 Hens</option><option value="6">6 Hens</option>
-              <option value="7">7 Hens</option><option value="8">8 Hens</option>
-              <option value="9">9 Hens</option><option value="10">10 Hens</option>
-            </select>
-            <p id="henTotal" class="muted">Total: 250 virtual coins</p>
-            <button class="btn full" onclick="buyHens()">Buy Selected Hens</button>
-          </div>
-          <div class="hen">
-            <div class="emoji">🥚</div>
-            <b>Collect Eggs</b>
-            <p class="muted">2 eggs per hen</p>
-            <button class="btn full" onclick="runAction('collect_farm_eggs')">Collect Eggs</button>
-          </div>
-          <div class="hen">
-            <div class="emoji">🧺</div>
-            <b>Exchange Eggs</b>
-            <p class="muted">10 virtual coins per egg</p>
-            <button class="btn full" onclick="runAction('exchange_farm_eggs')">Exchange Eggs</button>
-          </div>
+      <section class="panel farm-action-panel hidden" id="buyPanel">
+        <div class="row"><div class="section-pill">🐔 BUY HENS</div><button class="btn alt" onclick="closeFarmActions()">Close</button></div>
+        <div class="purchase-detail">
+          <div class="emoji">🐔</div>
+          <h3>Classic Hen</h3>
+          <p class="muted">250 virtual coins per hen</p>
+          <label for="henQuantity">Select how many hens you want</label>
+          <select id="henQuantity" onchange="updateHenTotal()">
+            <option value="1">1 Hen</option><option value="2">2 Hens</option>
+            <option value="3">3 Hens</option><option value="4">4 Hens</option>
+            <option value="5">5 Hens</option><option value="6">6 Hens</option>
+            <option value="7">7 Hens</option><option value="8">8 Hens</option>
+            <option value="9">9 Hens</option><option value="10">10 Hens</option>
+          </select>
+          <p id="henTotal" class="total-price">Total: 250 virtual coins</p>
+          <button class="btn full" onclick="buyHens()">Continue to Buy</button>
         </div>
-        <div id="gamemsg" class="status"></div>
       </section>
+
+      <section class="panel farm-action-panel hidden" id="sellPanel">
+        <div class="row"><div class="section-pill">🥚 SELL / EXCHANGE EGGS</div><button class="btn alt" onclick="closeFarmActions()">Close</button></div>
+        <div class="purchase-detail">
+          <div class="emoji">🥚</div>
+          <h3>Exchange your eggs</h3>
+          <p class="muted">10 virtual coins per egg</p>
+          <label for="eggQuantity">Select how many eggs to exchange</label>
+          <select id="eggQuantity" onchange="updateEggTotal()">
+            <option value="1">1 Egg</option>
+          </select>
+          <p id="eggTotal" class="total-price">You receive: 10 virtual coins</p>
+          <button class="btn full" onclick="sellSelectedEggs()">Continue</button>
+          <p class="notice">This exchanges virtual game eggs for virtual game coins only. No cash withdrawal.</p>
+        </div>
+      </section>
+      <div id="gamemsg" class="status"></div>
 
       <section class="stats">
         <div class="stat">🪙<small>VIRTUAL COINS</small><b id="coins">—</b></div>
@@ -343,6 +352,7 @@ return;
 data=newData;
 }
 el('eggsHero').textContent=Number(data.eggs??0).toLocaleString();
+refreshEggQuantityOptions(Number(data.eggs??0));
 el('totalHens').textContent=Number(data.hens??0).toLocaleString();
 el('totalPoints').textContent=Number(data.points??0).toLocaleString();
 ['coins','hens','eggs','points'].forEach(k=>{
@@ -366,6 +376,69 @@ await historyLoad();
 function updateHenTotal(){
 const quantity=Number(el('henQuantity').value||1);
 el('henTotal').textContent='Total: '+(quantity*250).toLocaleString()+' virtual coins';
+}
+
+function openFarmAction(panelId){
+el('buyPanel').classList.add('hidden');
+el('sellPanel').classList.add('hidden');
+el(panelId).classList.remove('hidden');
+el(panelId).scrollIntoView({behavior:'smooth',block:'start'});
+if(panelId==='sellPanel')refreshEggQuantityOptions(Number(el('eggs').textContent.replace(/,/g,''))||0);
+}
+function closeFarmActions(){
+el('buyPanel').classList.add('hidden');
+el('sellPanel').classList.add('hidden');
+}
+function refreshEggQuantityOptions(available){
+const select=el('eggQuantity');
+if(!select)return;
+const old=Number(select.value||1);
+select.replaceChildren();
+const max=Math.min(Math.max(available,0),1000);
+for(let i=1;i<=max;i++){
+const option=document.createElement('option');
+option.value=String(i);
+option.textContent=i+' '+(i===1?'Egg':'Eggs');
+select.appendChild(option);
+}
+if(max===0){
+const option=document.createElement('option');
+option.value='0';option.textContent='No eggs available';
+select.appendChild(option);
+select.disabled=true;
+}else{
+select.disabled=false;
+select.value=String(Math.min(old,max));
+}
+updateEggTotal();
+}
+function updateEggTotal(){
+const quantity=Number(el('eggQuantity').value||0);
+el('eggTotal').textContent='You receive: '+(quantity*10).toLocaleString()+' virtual coins';
+}
+async function sellSelectedEggs(){
+if(!user)return;
+const quantity=Number(el('eggQuantity').value||0);
+if(!Number.isInteger(quantity)||quantity<1){
+msg('gamemsg','You do not have eggs to exchange.');
+return;
+}
+const available=Number(el('eggs').textContent.replace(/,/g,''))||0;
+if(quantity>available){
+msg('gamemsg','You do not have enough eggs.');
+return;
+}
+if(!confirm('Exchange '+quantity+' egg(s) for '+(quantity*10).toLocaleString()+' virtual coins?'))return;
+msg('gamemsg','Processing egg exchange...');
+const {error}=await sb.rpc('exchange_selected_eggs',{p_quantity:quantity});
+if(error){
+msg('gamemsg','Exchange failed: '+error.message);
+return;
+}
+msg('gamemsg',quantity+' egg(s) exchanged successfully.');
+await loadGame();
+await historyLoad();
+closeFarmActions();
 }
 
 async function buyHens(){
@@ -573,6 +646,10 @@ window.logout=logout;
 window.runAction=runAction;
 window.buyHens=buyHens;
 window.updateHenTotal=updateHenTotal;
+window.openFarmAction=openFarmAction;
+window.closeFarmActions=closeFarmActions;
+window.updateEggTotal=updateEggTotal;
+window.sellSelectedEggs=sellSelectedEggs;
 window.historyLoad=historyLoad;
 window.adminLoad=adminLoad;
 window.adminLoadUsers=adminLoadUsers;
