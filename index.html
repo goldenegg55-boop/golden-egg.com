@@ -18,6 +18,7 @@ header,.row{display:flex;justify-content:space-between;align-items:center;gap:12
 input{width:100%;padding:13px;margin:7px 0;background:#0b1711;border:1px solid #2b4935;border-radius:10px;color:white}
 .btn{padding:12px;border:0;border-radius:10px;background:linear-gradient(135deg,#f6d77e,#dca52e);font-weight:bold;cursor:pointer}
 .alt{background:#294b32;color:white;border:1px solid #426c4a}
+.danger{background:#773a35;color:white}
 .full{width:100%;margin-top:9px}
 .hidden{display:none!important}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
@@ -34,6 +35,9 @@ input{width:100%;padding:13px;margin:7px 0;background:#0b1711;border:1px solid #
 .admin-table th{color:#ffe7a0}
 .table-wrap{overflow-x:auto}
 .admin-count{font-size:22px;color:#ffe7a0;font-weight:bold}
+.request-card{background:#203b29;border-radius:12px;padding:12px;margin:10px 0}
+.request-actions{display:flex;gap:8px;margin-top:10px}
+.request-actions button{flex:1}
 @media(max-width:650px){
 .stats{grid-template-columns:repeat(2,1fr)}
 .grid{grid-template-columns:1fr}
@@ -72,7 +76,6 @@ input{width:100%;padding:13px;margin:7px 0;background:#0b1711;border:1px solid #
 <p class="muted">Welcome, <b id="welcome"></b>. Your progress is saved.</p>
 </section>
 
-<!-- ADMIN DASHBOARD BUTTON -->
 <section id="adminButtonBox" class="panel hidden">
 <div class="row">
 <div>
@@ -83,7 +86,6 @@ input{width:100%;padding:13px;margin:7px 0;background:#0b1711;border:1px solid #
 </div>
 </section>
 
-<!-- ADMIN DASHBOARD -->
 <section id="adminPanel" class="panel hidden">
 <div class="row">
 <h2>👑 Admin Dashboard</h2>
@@ -98,7 +100,7 @@ input{width:100%;padding:13px;margin:7px 0;background:#0b1711;border:1px solid #
 
 <div class="row">
 <h3>Users List</h3>
-<button class="btn alt" onclick="adminLoad()">Refresh</button>
+<button class="btn alt" onclick="adminLoadUsers()">Refresh</button>
 </div>
 
 <div class="table-wrap">
@@ -112,12 +114,30 @@ input{width:100%;padding:13px;margin:7px 0;background:#0b1711;border:1px solid #
 <th>Points</th>
 </tr>
 </thead>
-<tbody id="adminUsers">
-<tr><td colspan="5">Loading...</td></tr>
-</tbody>
+<tbody id="adminUsers"></tbody>
 </table>
 </div>
 <div id="adminMsg" class="status"></div>
+
+<hr>
+
+<h3>🪙 Coin Requests</h3>
+<div id="adminRequests">Loading requests...</div>
+<div id="requestAdminMsg" class="status"></div>
+</section>
+
+<!-- USER COIN REQUEST -->
+<section class="panel">
+<h3>🪙 Request Virtual Coins</h3>
+<p class="muted">Request virtual game coins for your demo farm.</p>
+<input id="coinAmount" type="number" min="1" max="100000" step="1" placeholder="Enter coin amount">
+<button class="btn full" onclick="submitCoinRequest()">Submit Coin Request</button>
+<div id="coinRequestMsg" class="status"></div>
+
+<h3>My Coin Requests</h3>
+<button class="btn alt" onclick="loadMyRequests()">Refresh Requests</button>
+<div id="myRequests" class="activity">Loading...</div>
+<div class="notice">These are demo virtual coins only. They have no cash value and cannot be withdrawn.</div>
 </section>
 
 <div class="stats">
@@ -169,7 +189,6 @@ input{width:100%;padding:13px;margin:7px 0;background:#0b1711;border:1px solid #
 <script>
 const SUPABASE_URL="https://uairmosvfkhciauhqhdh.supabase.co";
 const SUPABASE_KEY="sb_publishable_-TS2V7gwKb0AtIIUNqEZcQ_50szso15";
-
 const ADMIN_UID="887fd9a4-1dc6-4ad1-817f-52ed4bdd1e34";
 
 let sb,signup=true,user=null;
@@ -187,10 +206,9 @@ msg('authmsg','');
 
 async function authAction(){
 if(!sb){
-msg('authmsg','Supabase is not connected. Please check internet connection.');
+msg('authmsg','Supabase is not connected.');
 return;
 }
-
 let email=el('email').value.trim();
 let password=el('password').value;
 let username=el('username').value.trim();
@@ -199,20 +217,16 @@ if(!email||password.length<8){
 msg('authmsg','Enter email and password of at least 8 characters.');
 return;
 }
-
 try{
 if(signup){
 if(!username)throw Error('Enter a username');
-
 let {data,error}=await sb.auth.signUp({
-email,
-password,
+email,password,
 options:{
 data:{username},
 emailRedirectTo:'https://shahbazali57111-hub.github.io/golden-egg.com/'
 }
 });
-
 if(error)throw error;
 msg('authmsg',data.session?'Account created!':'Check your email to confirm signup, then log in.');
 }else{
@@ -245,13 +259,12 @@ el('adminButtonBox').classList.add('hidden');
 
 if(user){
 el('welcome').textContent=user.user_metadata?.username||'Player';
-
 if(user.id===ADMIN_UID){
 el('adminButtonBox').classList.remove('hidden');
 }
-
 await loadGame();
 await historyLoad();
+await loadMyRequests();
 }
 }
 
@@ -265,33 +278,23 @@ if(error){
 msg('gamemsg','Farm load error: '+error.message);
 return;
 }
-
 if(!data){
 const {error:insertError}=await sb.from('game_state').insert({
-user_id:user.id,
-coins:0,
-hens:0,
-eggs:0,
-points:0
+user_id:user.id,coins:0,hens:0,eggs:0,points:0
 });
-
 if(insertError){
-msg('gamemsg','Farm could not be created: '+insertError.message+' Check the game_state INSERT policy in Supabase.');
+msg('gamemsg','Farm could not be created: '+insertError.message);
 return;
 }
-
 const {data:newData,error:reloadError}=await sb.from('game_state')
 .select('user_id,coins,hens,eggs,points')
-.eq('user_id',user.id)
-.single();
-
+.eq('user_id',user.id).single();
 if(reloadError){
 msg('gamemsg','Farm created, but could not reload: '+reloadError.message);
 return;
 }
 data=newData;
 }
-
 ['coins','hens','eggs','points'].forEach(k=>{
 el(k).textContent=Number(data[k]??0).toLocaleString();
 });
@@ -301,12 +304,10 @@ msg('gamemsg','Farm loaded successfully.');
 async function runAction(fn){
 msg('gamemsg','Saving…');
 let {error}=await sb.rpc(fn);
-
 if(error){
 msg('gamemsg',error.message);
 return;
 }
-
 msg('gamemsg','Saved successfully!');
 await loadGame();
 await historyLoad();
@@ -314,51 +315,89 @@ await historyLoad();
 
 async function historyLoad(){
 if(!user)return;
-
 let {data,error}=await sb.from('transactions')
 .select('description,amount,created_at')
 .eq('user_id',user.id)
-.order('created_at',{ascending:false})
-.limit(10);
-
+.order('created_at',{ascending:false}).limit(10);
 el('history').textContent=error?error.message:
 (data?.length?data.map(x=>
 new Date(x.created_at).toLocaleString()+' — '+x.description+': '+(x.amount>0?'+':'')+x.amount+' coins'
 ).join('\n'):'No activity yet.');
 }
 
-/* ADMIN DASHBOARD */
+/* USER COIN REQUESTS */
+async function submitCoinRequest(){
+if(!user)return;
+const amount=Number(el('coinAmount').value);
+if(!Number.isSafeInteger(amount)||amount<1||amount>100000){
+msg('coinRequestMsg','Enter a whole number from 1 to 100000.');
+return;
+}
+msg('coinRequestMsg','Submitting request...');
+const {error}=await sb.from('coin_requests').insert({
+user_id:user.id,
+amount:amount,
+status:'pending'
+});
+if(error){
+msg('coinRequestMsg','Request error: '+error.message);
+return;
+}
+el('coinAmount').value='';
+msg('coinRequestMsg','Your virtual coin request has been submitted!');
+await loadMyRequests();
+}
+
+async function loadMyRequests(){
+if(!user)return;
+const {data,error}=await sb.from('coin_requests')
+.select('amount,status,created_at')
+.eq('user_id',user.id)
+.order('created_at',{ascending:false}).limit(30);
+
+if(error){
+el('myRequests').textContent='Request history error: '+error.message;
+return;
+}
+if(!data.length){
+el('myRequests').textContent='No coin requests yet.';
+return;
+}
+el('myRequests').replaceChildren();
+data.forEach(r=>{
+const div=document.createElement('div');
+div.className='request-card';
+const date=new Date(r.created_at).toLocaleString();
+div.textContent='🪙 '+Number(r.amount).toLocaleString()+
+' coins — '+r.status.toUpperCase()+' — '+date;
+el('myRequests').appendChild(div);
+});
+}
+
+/* ADMIN USERS */
 async function adminLoad(){
 if(!user||user.id!==ADMIN_UID){
 msg('adminMsg','Admin access denied.');
 return;
 }
-
 el('adminPanel').classList.remove('hidden');
-el('adminUsers').innerHTML='<tr><td colspan="5">Loading users...</td></tr>';
-msg('adminMsg','Loading...');
+await adminLoadUsers();
+await adminLoadRequests();
+}
 
+async function adminLoadUsers(){
+if(!user||user.id!==ADMIN_UID)return;
+el('adminUsers').innerHTML='<tr><td colspan="5">Loading...</td></tr>';
 const {data,error}=await sb.rpc('admin_get_users');
-
 if(error){
 el('adminUsers').innerHTML='<tr><td colspan="5">Could not load users.</td></tr>';
 msg('adminMsg','Admin error: '+error.message);
 return;
 }
-
 el('totalUsers').textContent=data.length;
-
-if(!data.length){
-el('adminUsers').innerHTML='<tr><td colspan="5">No users found.</td></tr>';
-msg('adminMsg','No registered users yet.');
-return;
-}
-
 el('adminUsers').replaceChildren();
-
 data.forEach(u=>{
 const tr=document.createElement('tr');
-
 [
 u.username||'Player',
 Number(u.coins||0).toLocaleString(),
@@ -370,11 +409,74 @@ const td=document.createElement('td');
 td.textContent=value;
 tr.appendChild(td);
 });
-
 el('adminUsers').appendChild(tr);
 });
-
 msg('adminMsg','Users loaded successfully.');
+}
+
+/* ADMIN COIN REQUESTS */
+async function adminLoadRequests(){
+if(!user||user.id!==ADMIN_UID)return;
+el('adminRequests').textContent='Loading requests...';
+const {data,error}=await sb.rpc('admin_get_coin_requests');
+if(error){
+el('adminRequests').textContent='Could not load requests: '+error.message;
+return;
+}
+if(!data.length){
+el('adminRequests').textContent='No coin requests found.';
+return;
+}
+el('adminRequests').replaceChildren();
+data.forEach(r=>{
+const card=document.createElement('div');
+card.className='request-card';
+
+const details=document.createElement('div');
+details.textContent=(r.username||'Player')+' — '+
+Number(r.amount).toLocaleString()+' virtual coins — '+
+r.status.toUpperCase()+' — '+new Date(r.created_at).toLocaleString();
+card.appendChild(details);
+
+if(r.status==='pending'){
+const actions=document.createElement('div');
+actions.className='request-actions';
+
+const approve=document.createElement('button');
+approve.className='btn';
+approve.textContent='Approve';
+approve.onclick=()=>reviewCoinRequest(r.request_id,'approved');
+
+const reject=document.createElement('button');
+reject.className='btn danger';
+reject.textContent='Reject';
+reject.onclick=()=>reviewCoinRequest(r.request_id,'rejected');
+
+actions.appendChild(approve);
+actions.appendChild(reject);
+card.appendChild(actions);
+}
+el('adminRequests').appendChild(card);
+});
+}
+
+async function reviewCoinRequest(id,decision){
+if(!user||user.id!==ADMIN_UID)return;
+if(!confirm('Are you sure you want to '+decision+' this virtual coin request?'))return;
+
+msg('requestAdminMsg','Saving decision...');
+const {error}=await sb.rpc('admin_review_coin_request',{
+request_id:id,
+decision:decision
+});
+if(error){
+msg('requestAdminMsg','Review error: '+error.message);
+return;
+}
+msg('requestAdminMsg','Request '+decision+' successfully.');
+await adminLoadRequests();
+await adminLoadUsers();
+await loadGame();
 }
 
 function closeAdmin(){
@@ -388,7 +490,11 @@ window.logout=logout;
 window.runAction=runAction;
 window.historyLoad=historyLoad;
 window.adminLoad=adminLoad;
+window.adminLoadUsers=adminLoadUsers;
+window.adminLoadRequests=adminLoadRequests;
 window.closeAdmin=closeAdmin;
+window.submitCoinRequest=submitCoinRequest;
+window.loadMyRequests=loadMyRequests;
 
 (async()=>{
 try{
@@ -396,20 +502,14 @@ if(!window.supabase){
 msg('authmsg','Supabase library did not load. Check your internet connection.');
 return;
 }
-
 sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-
 let {data,error}=await sb.auth.getSession();
 if(error)throw error;
-
 await sessionView(data.session);
-
 sb.auth.onAuthStateChange((event,session)=>{
 setTimeout(()=>sessionView(session),0);
 });
-
 msg('authmsg','Ready! You can create your account.');
-
 }catch(e){
 msg('authmsg','Connection error: '+e.message);
 }
