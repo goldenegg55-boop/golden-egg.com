@@ -151,8 +151,22 @@ input{width:100%;padding:13px;margin:7px 0;background:#0b1711;border:1px solid #
 <div class="hen">
 <div class="emoji">🐔</div>
 <b>Classic Hen</b>
-<p class="muted">250 coins</p>
-<button class="btn full" onclick="runAction('buy_classic_hen')">Buy Hen</button>
+<p class="muted">250 virtual coins each</p>
+<label for="henQuantity">Select quantity</label>
+<select id="henQuantity" onchange="updateHenTotal()" style="width:100%;padding:12px;margin:7px 0;background:#0b1711;border:1px solid #2b4935;border-radius:10px;color:white">
+<option value="1">1 Hen</option>
+<option value="2">2 Hens</option>
+<option value="3">3 Hens</option>
+<option value="4">4 Hens</option>
+<option value="5">5 Hens</option>
+<option value="6">6 Hens</option>
+<option value="7">7 Hens</option>
+<option value="8">8 Hens</option>
+<option value="9">9 Hens</option>
+<option value="10">10 Hens</option>
+</select>
+<p id="henTotal" class="muted">Total: 250 virtual coins</p>
+<button class="btn full" onclick="buyHens()">Buy Selected Hens</button>
 </div>
 <div class="hen">
 <div class="emoji">🥚</div>
@@ -307,6 +321,42 @@ msg('gamemsg',error.message);
 return;
 }
 msg('gamemsg','Saved successfully!');
+await loadGame();
+await historyLoad();
+}
+
+function updateHenTotal(){
+const quantity=Number(el('henQuantity').value||1);
+el('henTotal').textContent='Total: '+(quantity*250).toLocaleString()+' virtual coins';
+}
+
+async function buyHens(){
+if(!user)return;
+const quantity=Number(el('henQuantity').value||1);
+if(!Number.isInteger(quantity)||quantity<1||quantity>10){
+msg('gamemsg','Please select between 1 and 10 hens.');
+return;
+}
+if(!confirm('Buy '+quantity+' hen(s) for '+(quantity*250).toLocaleString()+' virtual coins?'))return;
+
+const button=el('henQuantity').parentElement.querySelector('button');
+msg('gamemsg','Processing hen purchase...');
+let purchased=0;
+
+for(let i=0;i<quantity;i++){
+const {error}=await sb.rpc('buy_classic_hen');
+if(error){
+msg('gamemsg',purchased===0
+? 'Purchase failed: '+error.message
+: purchased+' hen(s) purchased. Remaining purchase stopped: '+error.message);
+await loadGame();
+await historyLoad();
+return;
+}
+purchased++;
+}
+
+msg('gamemsg',purchased+' hen(s) purchased successfully for '+(purchased*250).toLocaleString()+' virtual coins.');
 await loadGame();
 await historyLoad();
 }
@@ -472,6 +522,8 @@ window.toggleMode=toggleMode;
 window.forgot=forgot;
 window.logout=logout;
 window.runAction=runAction;
+window.buyHens=buyHens;
+window.updateHenTotal=updateHenTotal;
 window.historyLoad=historyLoad;
 window.adminLoad=adminLoad;
 window.adminLoadUsers=adminLoadUsers;
