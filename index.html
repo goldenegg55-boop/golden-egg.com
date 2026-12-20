@@ -1,18 +1,16 @@
-
+HTML
 <!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Golden Egg</title>
-
 <style>
 :root{
 --orange:#e85c08;--gold:#ffb51c;--green:#16834b;
---ink:#263b2e;--muted:#68766b;--cream:#fff5d8
+--ink:#263b2e;--muted:#68766b
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
 body{
 margin:0;background:linear-gradient(180deg,#fff0bd,#fff9e9 52%,#f6e6bd);
 font-family:Arial,sans-serif;color:var(--ink);padding-bottom:90px
@@ -22,7 +20,7 @@ font-family:Arial,sans-serif;color:var(--ink);padding-bottom:90px
 display:flex;align-items:center;justify-content:space-between;
 gap:10px;padding:17px 18px;
 background:linear-gradient(110deg,#d94704,#ffb51c);
-color:white;box-shadow:0 5px 0 #e9c37f
+color:white
 }
 .top-brand{text-align:center;flex:1}
 .top-brand h2{margin:0;font-size:24px}
@@ -45,9 +43,9 @@ border:1px solid #e8cba0;border-radius:12px;color:var(--ink)
 .btn{
 padding:12px 16px;border:0;border-radius:13px;
 background:linear-gradient(135deg,#ffb629,#ed6908);
-color:white;font-weight:bold;cursor:pointer;box-shadow:0 3px 0 #c44d05
+color:white;font-weight:bold;cursor:pointer
 }
-.alt{background:linear-gradient(135deg,#258d50,#146c3b);box-shadow:0 3px 0 #0f5930}
+.alt{background:linear-gradient(135deg,#258d50,#146c3b)}
 .danger{background:#c94b39}
 .full{width:100%;margin-top:9px}
 .hidden{display:none!important}
@@ -56,7 +54,7 @@ display:grid;grid-template-columns:1fr 70px 1fr;align-items:center;
 gap:12px;margin:18px 0;padding:22px;border-radius:25px;
 background:linear-gradient(110deg,#d94d05,#ffb51c);color:white
 }
-.profile-card small{color:#fff1ce;font-weight:bold;letter-spacing:1px}
+.profile-card small{color:#fff1ce;font-weight:bold}
 .profile-card h3{margin:7px 0 0;font-size:20px}
 .profile-avatar{
 display:grid;place-items:center;width:65px;height:65px;
@@ -68,15 +66,12 @@ background:#fff4d9;color:#c74c08;font-size:34px
 .egg-hero{
 display:flex;align-items:center;justify-content:space-between;gap:12px;
 margin:18px 0;padding:25px 28px;border:5px solid #f4d09c;
-border-radius:35px;background:linear-gradient(110deg,#fffdf7,#ff8a19);
-box-shadow:0 5px 15px #a85b171c
+border-radius:35px;background:linear-gradient(110deg,#fffdf7,#ff8a19)
 }
 .egg-hero strong{display:block;font-size:76px;line-height:1;color:#d34e08}
 .egg-hero h3{margin:7px 0 0;letter-spacing:3px;font-size:17px}
 .hero-eggs{font-size:65px;white-space:nowrap}
-.feature-pills{
-display:grid;grid-template-columns:1.3fr .9fr;gap:12px;margin:14px 0
-}
+.feature-pills{display:grid;grid-template-columns:1.3fr .9fr;gap:12px;margin:14px 0}
 .feature-pills div{
 padding:20px 12px;text-align:center;border-radius:45px;
 background:linear-gradient(110deg,#e65a07,#f17a0b);color:white;font-weight:bold
@@ -85,11 +80,10 @@ background:linear-gradient(110deg,#e65a07,#f17a0b);color:white;font-weight:bold
 .tile{
 position:relative;overflow:hidden;min-height:260px;border:0;
 border-radius:35px;padding:22px;text-align:left;color:white;
-display:flex;flex-direction:column;align-items:flex-start;
-box-shadow:0 6px 0 #b84c0a
+display:flex;flex-direction:column;align-items:flex-start
 }
 .buy-tile{background:linear-gradient(145deg,#ff9d13,#ed5700)}
-.sell-tile{background:linear-gradient(145deg,#48ec65,#08a83b);box-shadow:0 6px 0 #087b30}
+.sell-tile{background:linear-gradient(145deg,#48ec65,#08a83b)}
 .tile-tag{padding:8px 16px;border-radius:30px;background:#8f4808;font-weight:bold;letter-spacing:2px}
 .tile b{font-size:37px;margin-top:10px}
 .tile small{color:white;font-size:15px}
@@ -114,10 +108,10 @@ color:white;font-weight:bold;letter-spacing:1px;margin-bottom:12px
 .bonus-tile{
 border:0;border-radius:25px;padding:22px 10px;
 background:linear-gradient(135deg,#ffca19,#e49a00);
-color:white;font-size:27px;box-shadow:0 5px 0 #a97800
+color:white;font-size:27px
 }
 .bonus-tile b{display:block;font-size:18px;margin-top:7px}
-.gift-tile{background:linear-gradient(135deg,#a46aff,#6926cb);box-shadow:0 5px 0 #4d1a9b}
+.gift-tile{background:linear-gradient(135deg,#a46aff,#6926cb)}
 .quick-panel{padding:20px}
 .quick-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px 8px}
 .quick-grid button{
@@ -126,20 +120,13 @@ display:flex;align-items:center;flex-direction:column;gap:7px
 }
 .quick-grid span{
 display:grid;place-items:center;width:65px;height:65px;border-radius:20px;
-background:linear-gradient(145deg,#ffad17,#ed6208);color:white;
-font-size:27px;box-shadow:0 4px 0 #bd5108
+background:linear-gradient(145deg,#ffad17,#ed6208);color:white;font-size:27px
 }
-.quick-grid button:nth-child(3n+2) span{
-background:linear-gradient(145deg,#42d85c,#079b3b);box-shadow:0 4px 0 #08762e
-}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.stat{margin:0;background:linear-gradient(145deg,#fffdf6,#ffedcf)}
-.stat b{display:block;color:#d65308;font-size:25px;margin-top:8px}
 .status{color:#a94a08;font-size:13px;margin-top:10px;white-space:pre-wrap}
 .activity{font-size:13px;color:#596b5d;white-space:pre-wrap}
 .notice{
 font-size:12px;color:#80500c;background:#fff0c9;
-padding:12px;border-radius:12px;margin-top:12px
+padding:12px;border-radius:12px;margin-top:12px;line-height:1.5
 }
 .request-card{
 background:#fff0d6;border:1px solid #f0d3a8;
@@ -147,9 +134,7 @@ border-radius:14px;padding:12px;margin:10px 0
 }
 .request-actions{display:flex;gap:8px;margin-top:10px}
 .request-actions button{flex:1}
-.admin-table{
-width:100%;border-collapse:collapse;font-size:13px;min-width:600px
-}
+.admin-table{width:100%;border-collapse:collapse;font-size:13px;min-width:450px}
 .admin-table th,.admin-table td{
 padding:11px 8px;text-align:left;border-bottom:1px solid #ecd4ad
 }
@@ -160,8 +145,7 @@ padding:11px 8px;text-align:left;border-bottom:1px solid #ecd4ad
 position:fixed;z-index:10;bottom:12px;left:50%;transform:translateX(-50%);
 width:min(94%,620px);display:flex;justify-content:space-around;
 align-items:center;padding:8px;background:#fffefa;
-border:1px solid #ead9b8;border-radius:35px;
-box-shadow:0 5px 22px #45351b30
+border:1px solid #ead9b8;border-radius:35px;box-shadow:0 5px 22px #45351b30
 }
 .bottom-nav button{
 border:0;background:transparent;color:#829087;font-size:25px;
@@ -170,8 +154,7 @@ display:flex;flex-direction:column;align-items:center;gap:2px
 .bottom-nav small{font-size:10px}
 .bottom-nav .nav-center{
 background:#13824b;color:white;border:5px solid white;border-radius:50%;
-width:65px;height:65px;justify-content:center;margin-top:-27px;
-box-shadow:0 3px 12px #999
+width:65px;height:65px;justify-content:center;margin-top:-27px
 }
 footer{text-align:center;padding:18px;color:#68766a}
 .farm-action-panel{
@@ -192,10 +175,6 @@ margin-top:22px;padding:16px;border:1px solid #efd2a6;
 border-radius:18px;background:#fff8e9;text-align:left
 }
 .real-payment h3{text-align:center;color:#b84908}
-.real-warning{
-padding:12px;border-radius:12px;background:#fff0c7;color:#87510b;
-font-size:12px;font-weight:bold;line-height:1.5
-}
 .row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 @media(max-width:650px){
 .wrap{padding:12px}
@@ -211,7 +190,6 @@ font-size:12px;font-weight:bold;line-height:1.5
 .tile{min-height:230px;padding:17px;border-radius:27px}
 .tile b{font-size:30px}
 .tile-art{font-size:75px}
-.stats{grid-template-columns:repeat(2,1fr)}
 .quick-grid{gap:17px 5px}
 .quick-grid span{width:57px;height:57px}
 .feature-pills div{padding:17px 8px;font-size:13px}
@@ -247,7 +225,7 @@ font-size:12px;font-weight:bold;line-height:1.5
 <button class="btn alt full" onclick="toggleMode()" id="toggle">Already registered? Login</button>
 <button class="btn alt full" onclick="forgot()">Forgot password?</button>
 <div id="authmsg" class="status"></div>
-<div class="notice">Virtual game only. No cash deposits or withdrawals. Never share your password.</div>
+<div class="notice">Official GAME ONLY. No fake deposits, payments, withdrawals or cash rewards.</div>
 </section>
 
 <section id="game" class="hidden">
@@ -270,18 +248,18 @@ font-size:12px;font-weight:bold;line-height:1.5
 
 <section class="action-tiles">
 <button class="tile buy-tile" onclick="openFarmAction('buyPanel')">
-<span class="tile-tag">BUY</span><b>HENS</b>
-<small>Grow your virtual farm</small><span class="tile-art">🐔</span>
+<span class="tile-tag">real</span><b>HENS</b>
+<small>Virtual hen value: 500</small><span class="tile-art">🐔</span>
 </button>
 <button class="tile sell-tile" onclick="openFarmAction('sellPanel')">
-<span class="tile-tag">EXCHANGE</span><b>EGGS</b>
-<small>Exchange eggs for virtual coins</small><span class="tile-art">🧺🥚</span>
+<span class="tile-tag">Real SELL</span><b>EGGS</b>
+<small>Virtual egg value: 100</small><span class="tile-art">🧺🥚</span>
 </button>
 </section>
 
 <section class="panel totals-panel">
 <div class="total-box"><span>TOTAL HENS</span><strong id="totalHens">0</strong><small>In your farm</small></div>
-<div class="total-box green-total"><span>TOTAL POINTS</span><strong id="totalPoints">0</strong><small>Virtual game points</small></div>
+<div class="total-box green-total"><span>TOTAL EGGS</span><strong id="totalEggs">0</strong><small>Available eggs</small></div>
 </section>
 
 <section class="panel" id="referralPanel">
@@ -302,8 +280,8 @@ font-size:12px;font-weight:bold;line-height:1.5
 <div class="section-pill">✦ QUICK ACCESS</div>
 <div class="quick-grid">
 <button onclick="el('historyPanel').scrollIntoView({behavior:'smooth'})"><span>↔</span>Transactions</button>
-<button onclick="openFarmAction('buyPanel')"><span>🛒</span>Purchases</button>
-<button onclick="openFarmAction('buyPanel')"><span>🐔</span>Active Hens</button>
+<button onclick="openFarmAction('buyPanel')"><span>🛒</span>Hen Requests</button>
+<button onclick="openFarmAction('buyPanel')"><span>🐔</span>My Hens</button>
 <button onclick="el('referralPanel').scrollIntoView({behavior:'smooth'})"><span>👥</span>Referrals</button>
 <button onclick="showInfo('Settings','Account settings can be added here.')"><span>☷</span>Settings</button>
 <button onclick="showInfo('Farm Help','This is a virtual farming game.')"><span>❔</span>Help</button>
@@ -312,97 +290,77 @@ font-size:12px;font-weight:bold;line-height:1.5
 
 <section class="panel farm-action-panel hidden" id="buyPanel">
 <div class="row">
-<div class="section-pill">🐔 BUY HENS</div>
+<div class="section-pill">🐔 VIRTUAL HEN REQUEST</div>
 <button class="btn alt" onclick="closeFarmActions()">Close</button>
 </div>
 
 <div class="purchase-detail">
 <div class="emoji">🐔</div>
 <h3>Select Your Quantity</h3>
-<p class="muted">Virtual real request — no fake payment.</p>
+<p class="muted">real-only hen request. No fake payment is accepted.</p>
 
-<label for="henQuantity">How many virtual hens do you want?</label>
+<label for="henQuantity">How many virtual hens?</label>
 <select id="henQuantity" onchange="updateHenTotal()">
-<option value="1">1 Hen</option>
-<option value="2">2 Hens</option>
-<option value="3">3 Hens</option>
-<option value="4">4 Hens</option>
-<option value="5">5 Hens</option>
-<option value="6">6 Hens</option>
-<option value="7">7 Hens</option>
-<option value="8">8 Hens</option>
-<option value="9">9 Hens</option>
-<option value="10">10 Hens</option>
+<option value="1">1 Hen</option><option value="2">2 Hens</option>
+<option value="3">3 Hens</option><option value="4">4 Hens</option>
+<option value="5">5 Hens</option><option value="6">6 Hens</option>
+<option value="7">7 Hens</option><option value="8">8 Hens</option>
+<option value="9">9 Hens</option><option value="10">10 Hens</option>
 </select>
 
-<p id="henTotal" class="total-price">Selected: 1 virtual hen</p>
+<p id="henTotal" class="total-price">real value: 500</p>
 
 <div class="real-payment">
-
-<h3>💳 JazzCash  Account</h3>
-<p><b>Account Number:</b> 03711774027</p>
-<p><b>Account Name:</b> Naseem Bibi</p>
-<div class="warning">
-Real ONLY — This is a fictional account. Do not send fake  money.
-No real payment or deposit is accepted.
+<h3>📱 JAZZCASH  ACCOUNT</h3>
+<p><b> Account Number:</b> 03711774027</p>
+<p><b> Account Name:</b> Naseem BIBI</p>
+<div class="notice">
+Official ONLY — This is a real display account, not a fake  JazzCash account.
+Do not send fake money. No fake payments are accepted.
 </div>
 
-<hr>
+<h3>🐔 Submit Virtual Hen Request</h3>
+<label for="TRX ID"> TRX ID (Enter a payment TRX ID)</label>
+<input id="TRX ID" type="text" maxlength="40" placeholder="Example: -12345">
+<button class="btn full" type="button" onclick="submitHenRequest()">Submit  Request</button>
+<div id="requestMsg" class="status"></div>
 
-<h3>🐔  Hen Request</h3>
-<div class="-warning">
-Real ONLY — Do not enter fake transaction details.
-Use a fictional reference only.
-</div>
-
-<label for="RealReference">Real Reference</label>
-<input id="realReference" type="text" maxlength="40" placeholder="Example: 12345">
-
-<button class="btn full" type="button" onclick="submitrealHenRequest()">Submit real Request</button>
-<div id="realRequestMsg" class="status"></div>
-
-<h3>My real Requests</h3>
-<button class="btn alt" type="button" onclick="loadMyrealRequests()">Refresh</button>
-<div id="myrealRequests" class="activity">No requests loaded.</div>
-
+<h3>My Hen Requests</h3>
+<button class="btn alt" type="button" onclick="loadMyRequests()">Refresh</button>
+<div id="myRequests" class="activity">No requests loaded.</div>
 </div>
 </div>
 </section>
 
 <section class="panel farm-action-panel hidden" id="sellPanel">
 <div class="row">
-<div class="section-pill">🥚 SELL / EXCHANGE EGGS</div>
+<div class="section-pill">🥚  SELL EGGS</div>
 <button class="btn alt" onclick="closeFarmActions()">Close</button>
 </div>
-
 <div class="purchase-detail">
 <div class="emoji">🥚</div>
-<h3>Exchange your eggs</h3>
-<p class="muted">10 virtual coins per egg</p>
-
-<label for="eggQuantity">Select how many eggs to exchange</label>
+<h3>Sell your virtual eggs</h3>
+<p class="muted"> value: 100 virtual points per egg.</p>
+<label for="eggQuantity">Select how many eggs to sell</label>
 <select id="eggQuantity" onchange="updateEggTotal()">
-<option value="1">1 Egg</option>
+<option value="0">No eggs available</option>
 </select>
-
-<p id="eggTotal" class="total-price">You receive: 10 virtual coins</p>
-<button class="btn full" onclick="sellSelectedEggs()">Continue</button>
-<p class="notice">Virtual game eggs exchange for virtual game coins only. No cash withdrawal.</p>
+<p id="eggTotal" class="total-price"> value: 0</p>
+<button class="btn full" onclick="sellSelectedEggs()">Confirm  Sale</button>
+<p class="notice">This only deducts virtual eggs and displays a  value. No cash or payment is issued.</p>
 </div>
 </section>
 
 <div id="gamemsg" class="status"></div>
 
 <section class="stats">
-<div class="stat">🪙<small>VIRTUAL COINS</small><b id="coins">0</b></div>
 <div class="stat">🐔<small>HENS</small><b id="hens">0</b></div>
 <div class="stat">🥚<small>EGGS</small><b id="eggs">0</b></div>
-<div class="stat">⭐<small>POINTS</small><b id="points">0</b></div>
 </section>
 
 <section id="adminButtonBox" class="panel hidden">
 <div class="row">
-<div><h3>👑 Admin Dashboard</h3><p class="muted">Manage and view registered players.</p></div>
+<div><h3>👑 Admin Dashboard</h3><p class="muted">Manage registered players and  requests.</p></div>
 <button class="btn" onclick="adminLoad()">Open Admin</button>
 </div>
 </section>
@@ -412,34 +370,26 @@ Use a fictional reference only.
 <h2>👑 Admin Dashboard</h2>
 <button class="btn alt" onclick="closeAdmin()">Close</button>
 </div>
-
 <p class="muted">Registered Players</p>
 <div class="stat"><small>Total Users</small><b class="admin-count" id="totalUsers">0</b></div>
-
 <div class="row">
 <h3>Users List</h3>
 <button class="btn alt" onclick="adminLoadUsers()">Refresh</button>
 </div>
-
 <div class="table-wrap">
 <table class="admin-table">
-<thead>
-<tr><th>Username</th><th>Coins</th><th>Hens</th><th>Eggs</th><th>Points</th></tr>
-</thead>
+<thead><tr><th>Username</th><th>Hens</th><th>Eggs</th></tr></thead>
 <tbody id="adminUsers"></tbody>
 </table>
 </div>
-
 <div id="adminMsg" class="status"></div>
 <hr>
-
-<h3>🐔 real Hen Requests</h3>
+<h3>🐔  Hen Requests</h3>
 <div class="row">
-<p class="muted">Review virtual  requests.</p>
+<p class="muted">Review virtual requests.</p>
 <button class="btn alt" onclick="adminLoadRequests()">Refresh</button>
 </div>
 <div id="adminRequests">Loading requests...</div>
-<div id="adminMsg" class="status"></div>
 </section>
 
 <section class="panel" id="historyPanel">
@@ -449,10 +399,9 @@ Use a fictional reference only.
 </div>
 <div id="history" class="activity">Loading...</div>
 </section>
-
 </section>
 
-<footer>Golden Egg · Virtual Farm Game</footer>
+<footer>Golden Egg · Virtual Farm Game ·  </footer>
 </main>
 
 <nav class="bottom-nav hidden" id="bottomNav">
@@ -462,29 +411,18 @@ Use a fictional reference only.
 <button onclick="el('historyPanel').scrollIntoView({behavior:'smooth'})">◷<small>History</small></button>
 <button onclick="logout()">⇥<small>Logout</small></button>
 </nav>
-
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <script>
 const SUPABASE_URL="https://uairmosvfkhciauhqhdh.supabase.co";
 const SUPABASE_KEY="sb_publishable_-TS2V7gwKb0AtIIUNqEZcQ_50szso15";
 const ADMIN_UID="887fd9a4-1dc6-4ad1-817f-52ed4bdd1e34";
 
-let sb=null;
-let signup=true;
-let user=null;
-let currentGame=null;
-
+let sb=null,signup=true,user=null,currentGame=null;
 const el=id=>document.getElementById(id);
-const msg=(id,s)=>{
-if(el(id))el(id).textContent=s;
-};
-
-function safeText(value){
-return String(value??'');
-}
+const msg=(id,s)=>{if(el(id))el(id).textContent=s;};
+const safeText=value=>String(value??'');
 
 function toggleMode(){
 signup=!signup;
@@ -497,23 +435,18 @@ msg('authmsg','');
 
 async function authAction(){
 if(!sb){msg('authmsg','Supabase is not connected.');return;}
-
 const email=el('email').value.trim();
 const password=el('password').value;
 const username=el('username').value.trim();
-
 if(!email||password.length<8){
 msg('authmsg','Enter email and password of at least 8 characters.');
 return;
 }
-
 try{
 el('authbtn').disabled=true;
 msg('authmsg','Please wait...');
-
 if(signup){
 if(!username)throw Error('Enter a username');
-
 const {data,error}=await sb.auth.signUp({
 email,password,
 options:{
@@ -521,18 +454,12 @@ data:{username},
 emailRedirectTo:'https://shahbazali57111-hub.github.io/golden-egg.com/'
 }
 });
-
 if(error)throw error;
-
-msg('authmsg',data.session?
-'Account created!':
-'Check your email to confirm signup, then log in.');
-
+msg('authmsg',data.session?'Account created!':'Check your email to confirm signup, then log in.');
 }else{
 const {error}=await sb.auth.signInWithPassword({email,password});
 if(error)throw error;
 }
-
 }catch(e){
 msg('authmsg','Account error: '+e.message);
 }finally{
@@ -542,39 +469,26 @@ el('authbtn').disabled=false;
 
 async function forgot(){
 if(!sb){msg('authmsg','Configure Supabase first.');return;}
-
 const email=el('email').value.trim();
 if(!email){msg('authmsg','Enter your email first.');return;}
-
 const {error}=await sb.auth.resetPasswordForEmail(email);
 msg('authmsg',error?error.message:'Password reset email requested.');
 }
 
-async function logout(){
-if(sb)await sb.auth.signOut();
-}
+async function logout(){if(sb)await sb.auth.signOut();}
 
 async function sessionView(session){
 user=session?.user||null;
-
 el('auth').classList.toggle('hidden',!!user);
 el('game').classList.toggle('hidden',!user);
 el('bottomNav').classList.toggle('hidden',!user);
 el('adminPanel').classList.add('hidden');
 el('adminButtonBox').classList.add('hidden');
-
 if(!user)return;
-
 el('welcome').textContent=user.user_metadata?.username||'Player';
-
-el('referralLink').value=
-window.location.origin+window.location.pathname+
+el('referralLink').value=window.location.origin+window.location.pathname+
 '?ref='+encodeURIComponent(user.user_metadata?.username||'player');
-
-if(user.id===ADMIN_UID){
-el('adminButtonBox').classList.remove('hidden');
-}
-
+if(user.id===ADMIN_UID)el('adminButtonBox').classList.remove('hidden');
 await loadGame();
 await historyLoad();
 await loadMyRequests();
@@ -582,101 +496,64 @@ await loadMyRequests();
 
 async function loadGame(){
 if(!user)return;
-
 msg('gamemsg','Loading farm...');
-
 try{
-let {data,error}=await sb
-.from('game_state')
-.select('*')
-.eq('user_id',user.id)
-.maybeSingle();
-
+let {data,error}=await sb.from('game_state').select('*').eq('user_id',user.id).maybeSingle();
 if(error)throw error;
-
 if(!data){
-const {data:newData,error:insertError}=await sb
-.from('game_state')
-.insert({
-user_id:user.id,
-coins:0,
-hens:0,
-eggs:0,
-points:0
-})
-.select()
-.single();
-
+const {data:newData,error:insertError}=await sb.from('game_state')
+.insert({user_id:user.id,coins:0,hens:0,eggs:0,points:0}).select().single();
 if(insertError)throw insertError;
 data=newData;
 }
-
 currentGame=data;
 renderGame(data);
 msg('gamemsg','');
-}catch(e){
-msg('gamemsg','Farm loading error: '+e.message);
-}
+}catch(e){msg('gamemsg','Farm loading error: '+e.message);}
 }
 
 function renderGame(data){
-const coins=Number(data.coins||0);
-const hens=Number(data.hens||0);
-const eggs=Number(data.eggs||0);
-const points=Number(data.points||0);
-
-el('coins').textContent=coins;
+const hens=Number(data.hens||0),eggs=Number(data.eggs||0);
 el('hens').textContent=hens;
 el('eggs').textContent=eggs;
-el('points').textContent=points;
-
 el('eggsHero').textContent=eggs;
 el('totalHens').textContent=hens;
-el('totalPoints').textContent=points;
-
+el('totalEggs').textContent=eggs;
 updateEggOptions(eggs);
 }
 
 function updateEggOptions(available){
 const select=el('eggQuantity');
 select.innerHTML='';
-
 if(available<=0){
 const option=document.createElement('option');
-option.value='0';
-option.textContent='No eggs available';
+option.value='0';option.textContent='No eggs available';
 select.appendChild(option);
-updateEggTotal();
-return;
+updateEggTotal();return;
 }
-
 for(let i=1;i<=available;i++){
 const option=document.createElement('option');
 option.value=String(i);
 option.textContent=i+' Egg'+(i>1?'s':'');
 select.appendChild(option);
 }
-
 updateEggTotal();
 }
 
 function updateHenTotal(){
 const quantity=Number(el('henQuantity').value||1);
-el('henTotal').textContent='Selected: '+quantity+' virtual hen'+(quantity>1?'s':'');
+el('henTotal').textContent=' value: '+(quantity*500);
 }
-
 function updateEggTotal(){
 const quantity=Number(el('eggQuantity').value||0);
-el('eggTotal').textContent='You receive: '+(quantity*10)+' virtual coins';
+el('eggTotal').textContent=' value: '+(quantity*100);
 }
-
 function openFarmAction(id){
 el('buyPanel').classList.add('hidden');
 el('sellPanel').classList.add('hidden');
 el(id).classList.remove('hidden');
 el(id).scrollIntoView({behavior:'smooth'});
 }
-
 function closeFarmActions(){
 el('buyPanel').classList.add('hidden');
 el('sellPanel').classList.add('hidden');
@@ -684,367 +561,170 @@ el('sellPanel').classList.add('hidden');
 
 async function sellSelectedEggs(){
 if(!user)return;
-
 const quantity=Number(el('eggQuantity').value||0);
-if(quantity<1){
-msg('gamemsg','You do not have eggs available.');
-return;
-}
-
+if(quantity<1){msg('gamemsg','You do not have eggs available.');return;}
+if(!confirm('Confirm  sale of '+quantity+' virtual egg(s)? No money will be paid.'))return;
 try{
-msg('gamemsg','Exchanging eggs...');
-
-const {data,error}=await sb.rpc(
-'exchange_selected_eggs',
-{p_quantity:quantity}
-);
-
+msg('gamemsg','Processing  sale...');
+const {data,error}=await sb.rpc('sell_eggs',{p_quantity:quantity});
 if(error)throw error;
-
-msg('gamemsg','Egg exchange completed successfully.');
-await loadGame();
-await historyLoad();
-
-}catch(e){
-msg('gamemsg','Exchange error: '+e.message);
-}
+const result=Array.isArray(data)?data[0]:data;
+const Value=result?.real_value??quantity*100;
+msg('gamemsg',' sale completed. '+quantity+' eggs deducted. real value: '+realValue+'. No real money paid.');
+await loadGame();await historyLoad();
+}catch(e){msg('gamemsg',' sale error: '+e.message);}
 }
 
 async function submitHenRequest(){
-if(!user){
-msg('RequestMsg','Please log in first.');
-return;
-}
-
+if(!user){msg('requestMsg','Please log in first.');return;}
 const quantity=Number(el('henQuantity').value||1);
-const reference=el('Reference').value.trim().toUpperCase();
-
-if(quantity<1||quantity>10){
-msg('RequestMsg','Select between 1 and 10 hens.');
-return;
+const TRX ID=el('TRX ID').value.trim().toUpperCase();
+if(quantity<1||quantity>10){msg('requestMsg','Select between 1 and 10 hens.');return;}
+if(!/^-[A-Z0-9-]{3,30}$/.test(TRX ID)){
+msg('requestMsg','Enter a  TRX ID such as -12345.');return;
 }
-
-if(!/^-[A-Z0-9-]{3,30}$/.test(reference)){
-msg('RequestMsg','Enter a fictional reference such as -12345.');
-return;
-}
-
 try{
-msg('RequestMsg','Submitting  request...');
-
-const {error}=await sb
-.from('_hen_requests')
-.insert({
-user_id:user.id,
-quantity:quantity,
-_reference:reference,
-status:'pending'
+msg('requestMsg','Submitting  request...');
+const {error}=await sb.from('hen_requests').insert({
+user_id:user.id,quantity:quantity,_TRX ID:TRX ID,status:'pending'
 });
-
 if(error)throw error;
-
-el('Reference').value='';
-msg('RequestMsg',' request submitted. Waiting for admin review.');
-
+el('TRX ID').value='';
+msg('requestMsg',' request submitted. Waiting for admin review.');
 await loadMyRequests();
-
-}catch(e){
-msg('RequestMsg','Request error: '+e.message);
-}
+}catch(e){msg('requestMsg','Request error: '+e.message);}
 }
 
 async function loadMyRequests(){
 if(!user)return;
-
 try{
-const {data,error}=await sb
-.from('real_hen_requests')
-.select('*')
-.eq('user_id',user.id)
-.order('created_at',{ascending:false});
-
+const {data,error}=await sb.from('hen_requests').select('*')
+.eq('user_id',user.id).order('created_at',{ascending:false});
 if(error)throw error;
-
-const box=el('myRequests');
-box.innerHTML='';
-
-if(!data||data.length===0){
-box.textContent='No real requests yet.';
-return;
-}
-
+const box=el('myRequests');box.innerHTML='';
+if(!data||data.length===0){box.textContent='No  requests yet.';return;}
 data.forEach(item=>{
-const card=document.createElement('div');
-card.className='request-card';
-
-const date=item.created_at?
-new Date(item.created_at).toLocaleString():'';
-
-card.textContent=
-'Request: '+item.quantity+' hen(s) | Reference: '+
-item.real_reference+' | Status: '+item.status.toUpperCase()+
-(date?' | '+date:'');
-
+const card=document.createElement('div');card.className='request-card';
+const date=item.created_at?new Date(item.created_at).toLocaleString():'';
+card.textContent='Request: '+item.quantity+' hen(s) |  TRX ID: '+
+item.TRX ID+' | Status: '+String(item.status).toUpperCase()+(date?' | '+date:'');
 box.appendChild(card);
 });
-
-}catch(e){
-msg('RequestMsg','Could not load requests: '+e.message);
-}
+}catch(e){msg('requestMsg','Could not load requests: '+e.message);}
 }
 
 async function adminLoad(){
-if(!user||user.id!==ADMIN_UID){
-msg('adminMsg','Admin access only.');
-return;
-}
-
+if(!user||user.id!==ADMIN_UID){msg('adminMsg','Admin access only.');return;}
 el('adminPanel').classList.remove('hidden');
 el('adminPanel').scrollIntoView({behavior:'smooth'});
-
-await adminLoadUsers();
-await adminLoadRequests();
+await adminLoadUsers();await adminLoadRequests();
 }
 
 async function adminLoadUsers(){
-if(!user||user.id!==ADMIN_UID){
-msg('adminMsg','Admin access only.');
-return;
-}
-
+if(!user||user.id!==ADMIN_UID){msg('adminMsg','Admin access only.');return;}
 try{
 msg('adminMsg','Loading users...');
-
 const {data,error}=await sb.rpc('admin_get_users');
 if(error)throw error;
-
 const rows=Array.isArray(data)?data:[];
 el('totalUsers').textContent=rows.length;
-
-const body=el('adminUsers');
-body.innerHTML='';
-
+const body=el('adminUsers');body.innerHTML='';
 rows.forEach(item=>{
 const tr=document.createElement('tr');
-
-[
-item.username||item.email||'Player',
-item.coins??0,
-item.hens??0,
-item.eggs??0,
-item.points??0
-].forEach(value=>{
-const td=document.createElement('td');
-td.textContent=safeText(value);
-tr.appendChild(td);
+[item.username||item.email||'Player',item.hens??0,item.eggs??0].forEach(value=>{
+const td=document.createElement('td');td.textContent=safeText(value);tr.appendChild(td);
 });
-
 body.appendChild(tr);
 });
-
 msg('adminMsg','Users loaded.');
-}catch(e){
-msg('adminMsg','Admin users error: '+e.message);
-}
+}catch(e){msg('adminMsg','Admin users error: '+e.message);}
 }
 
 async function adminLoadRequests(){
-if(!user||user.id!==ADMIN_UID){
-msg('adminMsg','Admin access only.');
-return;
-}
-
+if(!user||user.id!==ADMIN_UID){msg('adminMsg','Admin access only.');return;}
 try{
 msg('adminMsg','Loading  requests...');
-
-const {data,error}=await sb
-.from('real_hen_requests')
-.select('*')
-.order('created_at',{ascending:false});
-
+const {data,error}=await sb.from('hen_requests').select('*').order('created_at',{ascending:false});
 if(error)throw error;
-
-const box=el('adminRequests');
-box.innerHTML='';
-
-if(!data||data.length===0){
-box.textContent='No  requests found.';
-msg('adminMsg','');
-return;
-}
-
+const box=el('adminRequests');box.innerHTML='';
+if(!data||data.length===0){box.textContent='No  requests found.';msg('adminMsg','');return;}
 data.forEach(item=>{
-const card=document.createElement('div');
-card.className='request-card';
-
-const title=document.createElement('b');
-title.textContent=' Request: '+item.quantity+' hen(s)';
-card.appendChild(title);
-
+const card=document.createElement('div');card.className='request-card';
+const title=document.createElement('b');title.textContent=' Request: '+item.quantity+' hen(s)';card.appendChild(title);
 const details=document.createElement('p');
-details.textContent=
-'User ID: '+item.user_id+
-' | Reference: '+item.real_reference+
+details.textContent='User ID: '+item.user_id+' |  TRX ID: '+item.TRX ID+
 ' | Status: '+String(item.status).toUpperCase();
 card.appendChild(details);
-
 if(item.created_at){
-const date=document.createElement('small');
-date.textContent=new Date(item.created_at).toLocaleString();
-card.appendChild(date);
+const date=document.createElement('small');date.textContent=new Date(item.created_at).toLocaleString();card.appendChild(date);
 }
-
 if(item.status==='pending'){
-const actions=document.createElement('div');
-actions.className='request-actions';
-
-const accept=document.createElement('button');
-accept.className='btn alt';
-accept.textContent='Accept';
+const actions=document.createElement('div');actions.className='request-actions';
+const accept=document.createElement('button');accept.className='btn alt';accept.textContent='Accept';
 accept.onclick=()=>reviewHenRequest(item.id,'accepted');
-
-const reject=document.createElement('button');
-reject.className='btn danger';
-reject.textContent='Reject';
+const reject=document.createElement('button');reject.className='btn danger';reject.textContent='Reject';
 reject.onclick=()=>reviewHenRequest(item.id,'rejected');
-
-actions.appendChild(accept);
-actions.appendChild(reject);
-card.appendChild(actions);
+actions.appendChild(accept);actions.appendChild(reject);card.appendChild(actions);
 }
-
 box.appendChild(card);
 });
-
 msg('adminMsg',' requests loaded.');
-
-}catch(e){
-msg('adminMsg','Could not load requests: '+e.message);
-}
+}catch(e){msg('adminMsg','Could not load requests: '+e.message);}
 }
 
 async function reviewHenRequest(id,status){
-if(!user||user.id!==ADMIN_UID){
-msg('adminMsg','Admin access only.');
-return;
-}
-
+if(!user||user.id!==ADMIN_UID){msg('adminMsg','Admin access only.');return;}
 if(status!=='accepted'&&status!=='rejected')return;
-
 const action=status==='accepted'?'accept':'reject';
-if(!confirm('Are you sure you want to '+action+' this real request?'))return;
-
+if(!confirm('Are you sure you want to '+action+' this  request?'))return;
 try{
 msg('adminMsg','Updating request...');
-
-const {error}=await sb.rpc(
-'admin_review_real_hen_request',
-{
-p_id:id,
-p_status:status
-}
-);
-
+const {error}=await sb.rpc('admin_review_hen_request',{p_id:id,p_status:status});
 if(error)throw error;
-
-msg('adminMsg','Request '+status+' successfully.');
-
-await adminLoadRequests();
-await adminLoadUsers();
-
-}catch(e){
-msg('adminMsg','Review error: '+e.message);
-}
+msg('adminMsg',' request '+status+' successfully.');
+await adminLoadRequests();await adminLoadUsers();
+}catch(e){msg('adminMsg','Review error: '+e.message);}
 }
 
 async function historyLoad(){
 if(!user)return;
-
 try{
-const {data,error}=await sb
-.from('transactions')
-.select('*')
-.eq('user_id',user.id)
-.order('created_at',{ascending:false})
-.limit(20);
-
+const {data,error}=await sb.from('transactions').select('*')
+.eq('user_id',user.id).order('created_at',{ascending:false}).limit(20);
 if(error)throw error;
-
-const box=el('history');
-box.innerHTML='';
-
-if(!data||data.length===0){
-box.textContent='No transactions yet.';
-return;
-}
-
+const box=el('history');box.innerHTML='';
+if(!data||data.length===0){box.textContent='No transactions yet.';return;}
 data.forEach(item=>{
-const line=document.createElement('div');
-line.className='request-card';
-
-const date=item.created_at?
-new Date(item.created_at).toLocaleString():'';
-
-line.textContent=
-(item.description||'Game transaction')+
-' | Amount: '+(item.amount??0)+
-(date?' | '+date:'');
-
+const line=document.createElement('div');line.className='request-card';
+const date=item.created_at?new Date(item.created_at).toLocaleString():'';
+line.textContent=(item.description||'Game transaction')+(date?' | '+date:'');
 box.appendChild(line);
 });
-
-}catch(e){
-msg('gamemsg','History error: '+e.message);
-}
+}catch(e){msg('gamemsg','History error: '+e.message);}
 }
 
-function closeAdmin(){
-el('adminPanel').classList.add('hidden');
-}
-
+function closeAdmin(){el('adminPanel').classList.add('hidden');}
 function copyReferral(){
-const input=el('referralLink');
-input.select();
-input.setSelectionRange(0,99999);
-
+const input=el('referralLink');input.select();input.setSelectionRange(0,99999);
 if(navigator.clipboard&&navigator.clipboard.writeText){
-navigator.clipboard.writeText(input.value)
-.then(()=>alert('Referral link copied!'))
+navigator.clipboard.writeText(input.value).then(()=>alert('Referral link copied!'))
 .catch(()=>alert('Select and copy the referral link.'));
-}else{
-alert('Select and copy the referral link.');
+}else{alert('Select and copy the referral link.');}
 }
-}
-
-function showInfo(title,detail){
-alert(title+'\n'+detail);
-}
+function showInfo(title,detail){alert(title+'\n'+detail);}
 
 (async()=>{
 try{
 if(!window.supabase){
-msg('authmsg','Supabase library did not load. Check your internet connection.');
-return;
+msg('authmsg','Supabase library did not load. Check your internet connection.');return;
 }
-
 sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-
 const {data,error}=await sb.auth.getSession();
 if(error)throw error;
-
 await sessionView(data.session);
-
-sb.auth.onAuthStateChange((event,session)=>{
-setTimeout(()=>sessionView(session),0);
-});
-
-if(!data.session){
-msg('authmsg','Ready! You can create your account.');
-}
-
-}catch(e){
-msg('authmsg','Connection error: '+e.message);
-}
+sb.auth.onAuthStateChange((event,session)=>{setTimeout(()=>sessionView(session),0);});
+if(!data.session)msg('authmsg','Ready! You can create your account.');
+}catch(e){msg('authmsg','Connection error: '+e.message);}
 })();
 </script>
 </body>
