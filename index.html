@@ -953,8 +953,8 @@ return;
 try{
 msg('adminMsg','Loading virtual requests...');
 
-const {data,error}=await sb.from('real_hen_requests')
-.select('id,user_id,quantity,real_reference,real_proof_data,status,created_at')
+const {data,error}=await sb.from('demo_hen_requests')
+.select('id,user_id,quantity,demo_reference,demo_proof_data,status,created_at')
 .order('created_at',{ascending:false});
 
 if(error)throw error;
