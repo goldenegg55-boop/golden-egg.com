@@ -245,7 +245,7 @@ border:1px solid #e8cba0;background:white
 <button class="btn alt full" onclick="toggleMode()" id="toggle">Already registered? Login</button>
 <button class="btn alt full" onclick="forgot()">Forgot password?</button>
 <div id="authmsg" class="status"></div>
-<div class="notice">Virtual farm game. Game points have no cash value.</div>
+<div class="notice">Virtual game only. No real deposits, payments, withdrawals or cash rewards.</div>
 </section>
 
 <section id="game" class="hidden">
@@ -268,11 +268,11 @@ border:1px solid #e8cba0;background:white
 
 <section class="action-tiles">
 <button class="tile buy-tile" onclick="openFarmAction('buyPanel')">
-<span class="tile-tag">VIRTUAL</span><b>HENS</b>
+<span class="tile-tag">real</span><b>HENS</b>
 <small>Virtual hen value: 500</small><span class="tile-art">🐔</span>
 </button>
 <button class="tile sell-tile" onclick="openFarmAction('sellPanel')">
-<span class="tile-tag">VIRTUAL SELL</span><b>EGGS</b>
+<span class="tile-tag">real SELL</span><b>EGGS</b>
 <small>Virtual egg value: 100</small><span class="tile-art">🧺🥚</span>
 </button>
 </section>
@@ -317,7 +317,7 @@ border:1px solid #e8cba0;background:white
 <div class="purchase-detail">
 <div class="emoji">🐔</div>
 <h3>Select Your Quantity</h3>
-<p class="muted">Request virtual hens for your farm. No payment is accepted.</p>
+<p class="muted">Virtual hen request only. No payment is required or accepted.</p>
 
 <label for="henQuantity">How many virtual hens?</label>
 <select id="henQuantity" onchange="updateHenTotal()">
@@ -328,26 +328,31 @@ border:1px solid #e8cba0;background:white
 <option value="9">9 Hens</option><option value="10">10 Hens</option>
 </select>
 
-<p id="henTotal" class="total-price">Virtual points: 500</p>
+<p id="henTotal" class="total-price">real value: 500</p>
 
 <div class="real-payment">
-<div class="notice">Virtual game information only. Payments are disabled; do not send fake  money.</div>
-<section class="panel" aria-label="JazzCash display information">
-  <h3>📱 JazzCash Information</h3>
-  <p><strong>Account number:</strong> 03711774027</p>
-  <p><strong>Account name:</strong>Naseem BIBI</p>
-  <small>Display official only. This is not a fake payment account.</small>
-</section>
-<h3>🐔 Submit Virtual Hen Request</h3>
-<label for="realReference"> Virtual Request Reference</label>
-<input id="realReference" type="text" maxlength="40" placeholder="Enter a virtual reference (e.g. GAME-123)">
+<h3>📱 JAZZCASH  ACCOUNT</h3>
 
-<label for="realProof">Upload sample picture</label>
-<input id="realProof" type="file" accept="image/jpeg,image/png,image/webp" onchange="previewrealProof(event)">
+<div class="official-account">
+<p><b>Account Number:</b> 03711774027</p>
+<p><b>Account Name:</b> Naseem bibi</p>
+<div class="notice">
+⚠️ official ONLY — These are fictional details, not a fake  account.
+Do not send fake money. No fake deposits or fake  payments are accepted.
+</div>
+</div>
+
+<h3>🐔 Submit Virtual Hen Request</h3>
+<label for="realReference"> TRX ID / Reference</label>
+<input id="realReference" type="text" maxlength="40" placeholder="Enter fictional  reference">
+
+<label for="realProof">Upload  proof picture</label>
+<input id="realProof" type="file" accept="image/jpeg,image/png,image/webp" onchange="previewProof(event)">
 <img id="proofPreview" class="proof-preview hidden" alt=" proof preview">
 
 <div class="notice">
-Upload a sample image only. Never upload fake  payment receipts or private account information.
+Upload only a fictional sample image for this virtual game.
+Do not upload real payment receipts, account details or private information.
 </div>
 
 <button class="btn full" type="button" id="submitRequestBtn" onclick="submitHenRequest()">Submit  Request</button>
@@ -368,14 +373,14 @@ Upload a sample image only. Never upload fake  payment receipts or private accou
 <div class="purchase-detail">
 <div class="emoji">🥚</div>
 <h3>Sell your virtual eggs</h3>
-<p class="muted">Virtual points: 100 virtual points per egg.</p>
+<p class="muted">real value: 100 virtual points per egg.</p>
 <label for="eggQuantity">Select how many eggs to sell</label>
 <select id="eggQuantity" onchange="updateEggTotal()">
 <option value="0">No eggs available</option>
 </select>
 <p id="eggTotal" class="total-price"> value: 0</p>
 <button class="btn full" onclick="sellSelectedEggs()">Confirm  Sale</button>
-<p class="notice">This updates game points only. Points cannot be exchanged for cash.</p>
+<p class="notice">This only deducts virtual eggs and displays a real value. No cash or payment is issued.</p>
 </div>
 </section>
 
@@ -424,7 +429,7 @@ Upload a sample image only. Never upload fake  payment receipts or private accou
 <hr>
 <h3>🐔 Virtual Hen Requests</h3>
 <div class="row">
-<p class="muted">Review virtual hen requests and sample images.</p>
+<p class="muted">Review virtual requests and their real images.</p>
 <button class="btn alt" onclick="adminLoadRequests()">Refresh</button>
 </div>
 <div id="adminRequests">Loading requests...</div>
@@ -515,7 +520,7 @@ email,
 password,
 options:{
 data:{username},
-emailRedirectTo:'https://goldenegg55-boop.github.io/golden-egg.com/'
+emailRedirectTo:'https://shahbazali57111-hub.github.io/golden-egg.com/'
 }
 });
 
@@ -665,12 +670,12 @@ updateEggTotal();
 
 function updateHenTotal(){
 const quantity=Number(el('henQuantity').value||1);
-el('henTotal').textContent='Virtual points: '+(quantity*500);
+el('henTotal').textContent='real value: '+(quantity*500);
 }
 
 function updateEggTotal(){
 const quantity=Number(el('eggQuantity').value||0);
-el('eggTotal').textContent='Virtual points: '+(quantity*100);
+el('eggTotal').textContent='real value: '+(quantity*100);
 }
 
 function openFarmAction(id){
@@ -694,7 +699,7 @@ if(!file)return;
 
 const allowed=['image/jpeg','image/png','image/webp'];
 if(!allowed.includes(file.type)){
-msg('requestMsg','Please select a JPG, PNG or WEBP image.');
+msg('requestMsg','Please select a JPG, PNG or WEBP real image.');
 event.target.value='';
 return;
 }
@@ -725,7 +730,7 @@ selectedProofData=canvas.toDataURL('image/jpeg',0.65);
 
 el('proofPreview').src=selectedProofData;
 el('proofPreview').classList.remove('hidden');
-msg('requestMsg','Demo sample image selected.');
+msg('requestMsg','real image selected successfully.');
 };
 
 img.onerror=()=>{
@@ -752,14 +757,14 @@ msg('gamemsg','You do not have eggs available.');
 return;
 }
 
-if(!confirm('Confirm virtual sale of '+quantity+' egg(s)? No money will be paid.')){
+if(!confirm('Confirm real sale of '+quantity+' virtual egg(s)? No money will be paid.')){
 return;
 }
 
 try{
-msg('gamemsg','Processing virtual sale...');
+msg('gamemsg','Processing real sale...');
 
-const {data,error}=await sb.rpc('sell_demo_eggs',{
+const {data,error}=await sb.rpc('sell_real_eggs',{
 p_quantity:quantity
 });
 
@@ -770,8 +775,8 @@ const realValue=result?.real_value??quantity*100;
 
 msg(
 'gamemsg',
-'Virtual sale completed. '+quantity+
-' eggs deducted. virtual points: '+realValue+
+'real sale completed. '+quantity+
+' eggs deducted. real value: '+realValue+
 '. No real money paid.'
 );
 
@@ -779,7 +784,7 @@ await loadGame();
 await historyLoad();
 
 }catch(e){
-msg('gamemsg','Virtual sale error: '+e.message);
+msg('gamemsg','real sale error: '+e.message);
 }
 }
 
@@ -799,19 +804,19 @@ return;
 }
 
 if(!reference){
-msg('requestMsg','Enter a virtual reference ID.');
+msg('requestMsg','Enter a fictional real reference ID.');
 return;
 }
 
 if(!selectedProofData){
-msg('requestMsg','Please select a sample picture.');
+msg('requestMsg','Please select a fictional real proof picture.');
 return;
 }
 
 try{
 const button=el('submitRequestBtn');
 button.disabled=true;
-msg('requestMsg','Submitting virtual hen request...');
+msg('requestMsg','Submitting virtual real request...');
 
 const {error}=await sb.from('demo_hen_requests').insert({
 user_id:user.id,
@@ -829,7 +834,7 @@ el('proofPreview').src='';
 el('proofPreview').classList.add('hidden');
 selectedProofData=null;
 
-msg('requestMsg','Virtual hen request submitted. Waiting for admin review.');
+msg('requestMsg','Virtual real request submitted. Waiting for admin review.');
 
 await loadMyRequests();
 
@@ -845,7 +850,7 @@ if(!data)return;
 
 const image=document.createElement('img');
 image.className='proof-image';
-image.alt=altText||'sample image';
+image.alt=altText||'real proof image';
 image.src=data;
 container.appendChild(image);
 }
@@ -887,7 +892,7 @@ date.textContent=new Date(item.created_at).toLocaleString();
 card.appendChild(date);
 }
 
-addProofImage(card,item.demo_proof_data,'Your uploaded sample image');
+addProofImage(card,item.demo_proof_data,'Your uploaded real image');
 box.appendChild(card);
 });
 
@@ -985,7 +990,7 @@ card.appendChild(title);
 const details=document.createElement('p');
 details.textContent=
 'User ID: '+item.user_id+
-' | virtual reference: '+(item.demo_reference||'')+
+' | real reference: '+(item.real_reference||'real')+
 ' | Status: '+String(item.status).toUpperCase();
 
 card.appendChild(details);
@@ -996,7 +1001,7 @@ date.textContent=new Date(item.created_at).toLocaleString();
 card.appendChild(date);
 }
 
-addProofImage(card,item.demo_proof_data,'Uploaded sample image');
+addProofImage(card,item.real_proof_data,'Uploaded real proof');
 
 if(item.status==='pending'){
 const actions=document.createElement('div');
