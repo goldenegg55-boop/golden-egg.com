@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="en">
 <head>
@@ -217,6 +216,62 @@ border:1px solid #e8cba0;background:white
 .total-box span{font-size:11px;letter-spacing:1px}
 .ref-link-row{flex-wrap:wrap}
 .ref-link-row input{width:100%}
+}
+/* Professional Admin Request Design */
+
+.request-card{
+background:#fffdf6;
+border:1px solid #f0d3a8;
+border-radius:18px;
+padding:16px;
+margin:12px 0;
+box-shadow:0 5px 16px #8b531414;
+overflow-wrap:anywhere;
+}
+
+.request-actions{
+display:flex;
+gap:12px;
+margin-top:16px;
+}
+
+.request-actions button{
+flex:1;
+min-height:46px;
+border:0;
+border-radius:13px;
+color:white;
+font-size:15px;
+font-weight:bold;
+cursor:pointer;
+}
+
+.approve-btn{
+background:linear-gradient(135deg,#239b61,#116b43);
+}
+
+.reject-btn{
+background:linear-gradient(135deg,#e06455,#b93632);
+}
+
+.request-proof-label{
+display:block;
+margin-top:14px;
+font-weight:bold;
+color:#bd4c06;
+}
+
+.request-card .proof-image{
+display:block;
+width:100%;
+max-width:420px;
+max-height:320px;
+object-fit:contain;
+padding:5px;
+margin:10px 0;
+background:white;
+border:1px solid #e5c99e;
+border-radius:16px;
 }
 </style>
 </head>
@@ -990,7 +1045,7 @@ card.appendChild(title);
 const details=document.createElement('p');
 details.textContent=
 'User ID: '+item.user_id+
-' | real reference: '+(item.real_reference||'real')+
+' | real reference: '+(item.demo_reference||'real')+
 ' | Status: '+String(item.status).toUpperCase();
 
 card.appendChild(details);
@@ -1001,19 +1056,19 @@ date.textContent=new Date(item.created_at).toLocaleString();
 card.appendChild(date);
 }
 
-addProofImage(card,item.real_proof_data,'Uploaded real proof');
+addProofImage(card,item.demo_proof_data,'Uploaded  Picture');
 
 if(item.status==='pending'){
 const actions=document.createElement('div');
 actions.className='request-actions';
 
 const accept=document.createElement('button');
-accept.className='btn alt';
+accept.className='approve-btn';
 accept.textContent='Accept';
 accept.onclick=()=>reviewHenRequest(item.id,'accepted');
 
 const reject=document.createElement('button');
-reject.className='btn danger';
+reject.className='reject-btn';
 reject.textContent='Reject';
 reject.onclick=()=>reviewHenRequest(item.id,'rejected');
 
