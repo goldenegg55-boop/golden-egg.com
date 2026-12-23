@@ -732,7 +732,8 @@ option.value=String(i);
 option.textContent=i+' Egg'+(i>1?'s':'');
 select.appendChild(option);
 }
-
+updateEggTotal();
+}
 function updateHenTotal(){
   const quantity=Number(el('henQuantity').value||1);
 
@@ -741,7 +742,7 @@ function updateHenTotal(){
   const Price=quantity*500;
 
   el('henTotal').textContent=' Plan: '+quantity+' Hen'+(quantity>1?'s':'');
-  el('planPrice').textContent=' amount: Rs '+Price+' ( payable)';
+  el('planPrice').textContent=' display only: Rs '+Price+' ( payable)';
   el('dailyEggTotal').textContent='Daily eggs: '+dailyEggs;
   el('totalEggTotal').textContent='120-day eggs: '+totalEggs;
 }
