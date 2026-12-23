@@ -392,6 +392,7 @@ Choose a  plan. No fake payment or deposit is  accepted.
 
 <div class="plan-summary">
   <p id="henTotal" class="total-price"> plan: 1 Hen</p>
+  <p id="planPrice">Demo amount: Rs 500 ( payable)</p>
   <p id="dailyEggTotal">Daily eggs: 1</p>
   <p id="totalEggTotal">120-day eggs: 120</p>
   <p>Duration: 120 days</p>
@@ -711,7 +712,7 @@ el('totalEggs').textContent=eggs;
 
 updateEggOptions(eggs);
 }
-
+updateHenTotal();
 function updateEggOptions(available){
 const select=el('eggQuantity');
 select.innerHTML='';
@@ -732,20 +733,19 @@ option.textContent=i+' Egg'+(i>1?'s':'');
 select.appendChild(option);
 }
 
-updateEggTotal();
-}
-
 function updateHenTotal(){
   const quantity=Number(el('henQuantity').value||1);
 
   const dailyEggs=quantity;
   const totalEggs=quantity*120;
+  const Price=quantity*500;
 
-  el('henTotal').textContent='real Plan: '+quantity+' Hen'+(quantity>1?'s':'');
+  el('henTotal').textContent=' Plan: '+quantity+' Hen'+(quantity>1?'s':'');
+  el('planPrice').textContent=' amount: Rs '+Price+' ( payable)';
   el('dailyEggTotal').textContent='Daily eggs: '+dailyEggs;
   el('totalEggTotal').textContent='120-day eggs: '+totalEggs;
 }
-
+updateHenTotal();
 function updateEggTotal(){
 const quantity=Number(el('eggQuantity').value||0);
 el('eggTotal').textContent='real value: '+(quantity*100);
