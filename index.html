@@ -912,18 +912,51 @@ function sellSelectedEggs(){
     'Selected eggs: '+quantity+'. Demo request only.';
 }
 
-function submitDemoSale(){
-  const name=el('saleDemoName').value.trim();
-  const reference=el('saleDemoReference').value.trim();
+async function submitrealSale(){
 
-  if(!name || !reference){
-    el('saleRequestMsg').textContent=
-      'Please enter account name and fictional reference.';
+  if(!user){
+    msg('saleRequestMsg','Please login first.');
     return;
   }
 
-  el('saleRequestMsg').textContent=
-    ' request submitted. No eggs deducted and no fake money transferred.';
+  const quantity=Number(el('eggQuantity').value||0);
+  const wallet=el('saleWallet').value;
+  const name=el('salerealName').value.trim();
+  const reference=el('salerealReference').value.trim();
+
+  if(quantity<1){
+    msg('saleRequestMsg','Select your egg quantity.');
+    return;
+  }
+
+  if(!name || !reference){
+    msg('saleRequestMsg','Enter fictional real details.');
+    return;
+  }
+
+  try{
+    msg('saleRequestMsg','Submitting real request...');
+
+    const {error}=await sb
+      .from('real_egg_sale_requests')
+      .insert({
+        user_id:user.id,
+        quantity:quantity,
+        wallet_type:wallet,
+        real_name:name,
+        real_reference:reference
+      });
+
+    if(error) throw error;
+
+    msg(
+      'saleRequestMsg',
+      'Demo request submitted successfully! Status: Pending.'
+    );
+
+  }catch(e){
+    msg('saleRequestMsg','Request error: '+e.message);
+  }
 }
 
 async function submitHenRequest(){
