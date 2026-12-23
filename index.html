@@ -862,7 +862,7 @@ msg('requestMsg','Could not load the selected image.');
 reader.readAsDataURL(file);
 }
 
-async function sellSelectedEggs(){
+ function sellSelectedEggs(){
 if(!user)return;
 
 const quantity=Number(el('eggQuantity').value||0);
@@ -871,8 +871,10 @@ if(quantity<1){
 msg('gamemsg','You do not have eggs available.');
 return;
 }
-
-if(!confirm('Confirm real sale of '+quantity+' virtual egg(s)? No money will be paid.')){
+ el('saleRequestMsg').textContent=
+    ' request submitted. No eggs deducted and no fake money transferred.';
+}
+if(!confirm('Confirm real sale of '+quantity+' virtual egg(s)? No fake money will be paid.')){
 return;
 }
 
