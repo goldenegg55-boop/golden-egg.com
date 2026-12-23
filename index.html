@@ -371,19 +371,31 @@ border-radius:16px;
 
 <div class="purchase-detail">
 <div class="emoji">🐔</div>
-<h3>Select Your Quantity</h3>
-<p class="muted">Virtual hen request only. No payment is required or accepted.</p>
+<h3>Select Your Virtual Hen Plan</h3>
+<p class="muted">
+Choose a  plan. No fake payment or deposit is  accepted.
+</p>
 
-<label for="henQuantity">How many virtual hens?</label>
+<label for="henQuantity">Select Plan</label>
 <select id="henQuantity" onchange="updateHenTotal()">
-<option value="1">1 Hen</option><option value="2">2 Hens</option>
-<option value="3">3 Hens</option><option value="4">4 Hens</option>
-<option value="5">5 Hens</option><option value="6">6 Hens</option>
-<option value="7">7 Hens</option><option value="8">8 Hens</option>
-<option value="9">9 Hens</option><option value="10">10 Hens</option>
+  <option value="1">Plan 1 — 1 Hen</option>
+  <option value="2">Plan 2 — 2 Hens</option>
+  <option value="3">Plan 3 — 3 Hens</option>
+  <option value="4">Plan 4 — 4 Hens</option>
+  <option value="5">Plan 5 — 5 Hens</option>
+  <option value="6">Plan 6 — 6 Hens</option>
+  <option value="7">Plan 7 — 7 Hens</option>
+  <option value="8">Plan 8 — 8 Hens</option>
+  <option value="9">Plan 9 — 9 Hens</option>
+  <option value="10">Plan 10 — 10 Hens</option>
 </select>
 
-<p id="henTotal" class="total-price">real value: 500</p>
+<div class="plan-summary">
+  <p id="henTotal" class="total-price"> plan: 1 Hen</p>
+  <p id="dailyEggTotal">Daily eggs: 1</p>
+  <p id="totalEggTotal">120-day eggs: 120</p>
+  <p>Duration: 120 days</p>
+</div>
 
 <div class="real-payment">
 <h3>📱 JAZZCASH  ACCOUNT</h3>
@@ -724,8 +736,14 @@ updateEggTotal();
 }
 
 function updateHenTotal(){
-const quantity=Number(el('henQuantity').value||1);
-el('henTotal').textContent='real value: '+(quantity*500);
+  const quantity=Number(el('henQuantity').value||1);
+
+  const dailyEggs=quantity;
+  const totalEggs=quantity*120;
+
+  el('henTotal').textContent='real Plan: '+quantity+' Hen'+(quantity>1?'s':'');
+  el('dailyEggTotal').textContent='Daily eggs: '+dailyEggs;
+  el('totalEggTotal').textContent='120-day eggs: '+totalEggs;
 }
 
 function updateEggTotal(){
