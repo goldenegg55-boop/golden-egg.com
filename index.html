@@ -478,7 +478,41 @@ Do not upload real payment receipts, account details or private information.
 </select>
 <p id="eggTotal" class="total-price"> value: 0</p>
 <button class="btn full" onclick="sellSelectedEggs()">Confirm  Sale</button>
-<p class="notice">This only deducts virtual eggs and displays a real value. No cash or payment is issued.</p>
+<div id="saleDetailsPanel" class="real-payment hidden">
+
+  <h3>💳  Wallet Details</h3>
+
+  <label>Select Wallet</label>
+  <select id="saleWallet">
+    <option value="JazzCash ">JazzCash</option>
+    <option value="Easypaisa ">Easypaisa</option>
+  </select>
+
+  <label for="saleName">Account Name</label>
+  <input
+    id="saleName"
+    type="text"
+    placeholder="Enter fictional name">
+
+  <label for="saleReference">Account Number (real)</label>
+  <input
+    id="saleReference"
+    type="text"
+    placeholder="Enter fictional  number">
+
+  <button class="btn full" onclick="submitDemoSale()">
+    Submit a Request
+  </button>
+
+  <p id="saleRequestMsg" class="status"></p>
+
+  <p class="notice">
+    real only. Do not enter fake wallet or bank details.
+    No fake money will be transferred.
+  </p>
+
+</div>
+<p class="notice">This only deducts virtual eggs and displays a real value. No fake cash or payment is issued.</p>
 </div>
 </section>
 
