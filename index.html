@@ -862,47 +862,34 @@ msg('requestMsg','Could not load the selected image.');
 reader.readAsDataURL(file);
 }
 
- function sellSelectedEggs(){
-if(!user)return;
+function sellSelectedEggs(){
+  if(!user)return;
 
-const quantity=Number(el('eggQuantity').value||0);
+  const quantity=Number(el('eggQuantity').value||0);
 
-if(quantity<1){
-msg('gamemsg','You do not have eggs available.');
-return;
+  if(quantity<1){
+    msg('gamemsg','You do not have eggs available.');
+    return;
+  }
+
+  el('saleDetailsPanel').classList.remove('hidden');
+
+  el('saleRequestMsg').textContent=
+    'Selected eggs: '+quantity+'. Demo request only.';
 }
- el('saleRequestMsg').textContent=
+
+function submitDemoSale(){
+  const name=el('saleDemoName').value.trim();
+  const reference=el('saleDemoReference').value.trim();
+
+  if(!name || !reference){
+    el('saleRequestMsg').textContent=
+      'Please enter account name and fictional reference.';
+    return;
+  }
+
+  el('saleRequestMsg').textContent=
     ' request submitted. No eggs deducted and no fake money transferred.';
-}
-if(!confirm('Confirm real sale of '+quantity+' virtual egg(s)? No fake money will be paid.')){
-return;
-}
-
-try{
-msg('gamemsg','Processing real sale...');
-
-const {data,error}=await sb.rpc('sell_real_eggs',{
-p_quantity:quantity
-});
-
-if(error)throw error;
-
-const result=Array.isArray(data)?data[0]:data;
-const realValue=result?.real_value??quantity*100;
-
-msg(
-'gamemsg',
-'real sale completed. '+quantity+
-' eggs deducted. real value: '+realValue+
-'. No real money paid.'
-);
-
-await loadGame();
-await historyLoad();
-
-}catch(e){
-msg('gamemsg','real sale error: '+e.message);
-}
 }
 
 async function submitHenRequest(){
